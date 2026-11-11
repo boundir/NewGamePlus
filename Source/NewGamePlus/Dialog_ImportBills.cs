@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -9,47 +8,80 @@ namespace Boundir.NewGamePlus
 {
     public class Dialog_ImportBills : Window
     {
-        private class Row
+        private enum RowKind
         {
-            public bool isSection;
-            public float height;
-            public string text;
+            Section,
+            ColonyHeader,
+            BenchGroup,
+            Record
+        }
+
+        private class Entry
+        {
             public BillSource source;
             public BillRecord record;
+            public string key;
             public bool importable;
+            public bool alreadyHere;
+            public string searchText;
+
+            public bool Selectable => importable && !alreadyHere;
+        }
+
+        private class Row
+        {
+            public RowKind kind;
+            public float height;
+            public float indent;
+            public string text;
+            public ColonyBillCapture capture;
+            public BillSource source;
+            public List<Entry> entries;
+            public Entry entry;
             public List<KeyValuePair<string, string>> detailLines;
             public float detailHeight;
         }
 
+        private const float ButtonWidth = 120f;
+
         private readonly Building_WorkTable table;
-        private readonly HashSet<BillRecord> selected = new HashSet<BillRecord>();
-        private readonly HashSet<BillRecord> expanded = new HashSet<BillRecord>();
+        private readonly List<Building_WorkTable> otherBenches;
+        private readonly QuickSearchWidget search = new QuickSearchWidget();
+
+        private readonly HashSet<string> selectedKeys = new HashSet<string>();
+        private readonly HashSet<ColonyBillCapture> expandedColonies = new HashSet<ColonyBillCapture>();
+        private readonly HashSet<string> expandedGroups = new HashSet<string>();
+        private readonly HashSet<BillRecord> expandedRecords = new HashSet<BillRecord>();
+        private bool alsoOtherBenches;
 
         private Vector2 scrollPosition;
 
         private List<BillSource> sources;
-        private readonly HashSet<BillRecord> importable = new HashSet<BillRecord>();
-        private readonly List<BillRecord> displayOrder = new List<BillRecord>();
-
-        private readonly HashSet<BillRecord> displaySet = new HashSet<BillRecord>();
+        private readonly List<Entry> entries = new List<Entry>();
+        private readonly Dictionary<BillSource, List<Entry>> entriesBySource = new Dictionary<BillSource, List<Entry>>();
+        private readonly HashSet<string> importableKeys = new HashSet<string>();
+        private readonly HashSet<string> importAllKeys = new HashSet<string>();
 
         private List<Row> rows;
+        private readonly List<Entry> inScope = new List<Entry>();
         private float contentHeight;
 
         private int sourcesStamp = -1;
         private int sourcesBillCount = -1;
         private int sourcesVersion;
+        private bool defaultsApplied;
 
         private int rowsVersion = -1;
         private int rowsExpandedVersion = -1;
         private float rowsViewWidth = -1f;
         private int expandedVersion;
 
-        public override Vector2 InitialSize => new Vector2(640f, 700f);
+        public override Vector2 InitialSize => new Vector2(700f, 720f);
 
         public Dialog_ImportBills(Building_WorkTable table)
         {
             this.table = table;
+            otherBenches = BillPresets.SameTypeTargets(table);
             doCloseX = true;
             doCloseButton = true;
             closeOnClickedOutside = true;
@@ -73,30 +105,70 @@ namespace Boundir.NewGamePlus
             sourcesVersion++;
 
             sources = BillPresets.SourcesFor(table);
+            HashSet<string> onTable = BillPresets.KeysOnTable(table);
 
-            importable.Clear();
-            displayOrder.Clear();
-            displaySet.Clear();
+            entries.Clear();
+            entriesBySource.Clear();
+            importableKeys.Clear();
+            importAllKeys.Clear();
+            HashSet<BillRecord> live = new HashSet<BillRecord>();
 
             foreach (BillSource source in sources)
             {
+                List<Entry> list = new List<Entry>();
+                entriesBySource[source] = list;
+
                 foreach (BillRecord record in source.records)
                 {
-                    displayOrder.Add(record);
-                    displaySet.Add(record);
-                    if (BillPresets.CanImport(record, table))
+                    Entry entry = new Entry
                     {
-                        importable.Add(record);
+                        source = source,
+                        record = record,
+                        key = BillRecordKey.For(record),
+                        importable = BillPresets.CanImport(record, table)
+                    };
+                    entry.alreadyHere = onTable.Contains(entry.key);
+                    entry.searchText = record.Label + " " + (record.recipe.ProducedThingDef?.label ?? "");
+
+                    if (entry.importable)
+                    {
+                        importableKeys.Add(entry.key);
+                        if (!entry.alreadyHere)
+                        {
+                            importAllKeys.Add(entry.key);
+                        }
+                    }
+
+                    entries.Add(entry);
+                    list.Add(entry);
+                    live.Add(record);
+                }
+            }
+
+            selectedKeys.RemoveWhere(k => !importableKeys.Contains(k));
+            expandedRecords.RemoveWhere(r => !live.Contains(r));
+            expandedColonies.RemoveWhere(c => !sources.Any(s => s.capture == c));
+            HashSet<string> groupKeys = new HashSet<string>(sources.Select(s => BillsUI.GroupKey(s.capture, s.group)));
+            expandedGroups.RemoveWhere(k => !groupKeys.Contains(k));
+
+            if (!defaultsApplied)
+            {
+                defaultsApplied = true;
+                foreach (BillSource source in sources)
+                {
+                    if (source.capture != null)
+                    {
+                        expandedColonies.Add(source.capture);
+                    }
+
+                    if (source.originBench == table.def)
+                    {
+                        expandedGroups.Add(BillsUI.GroupKey(source.capture, source.group));
                     }
                 }
             }
 
-            selected.RemoveWhere(r => !importable.Contains(r));
-
-            if (expanded.RemoveWhere(r => !displaySet.Contains(r)) > 0)
-            {
-                expandedVersion++;
-            }
+            expandedVersion++;
         }
 
         private void EnsureRows(float viewWidth)
@@ -113,20 +185,12 @@ namespace Boundir.NewGamePlus
             rowsExpandedVersion = expandedVersion;
             rowsViewWidth = viewWidth;
 
-            rows = BuildRows(sources, importable, viewWidth);
+            rows = BuildRows(viewWidth);
 
             contentHeight = 0f;
             for (int i = 0; i < rows.Count; i++)
             {
                 contentHeight += rows[i].height;
-            }
-        }
-
-        private void SetExpanded(BillRecord record, bool expand)
-        {
-            if (expand ? expanded.Add(record) : expanded.Remove(record))
-            {
-                expandedVersion++;
             }
         }
 
@@ -145,42 +209,74 @@ namespace Boundir.NewGamePlus
             Widgets.Label(subtitleRect, table.def.LabelCap);
             GUI.color = Color.white;
 
-            Rect selectRow = new Rect(inRect.x, subtitleRect.yMax + 4f, inRect.width, 26f);
-            Rect selectAllRect = new Rect(selectRow.x, selectRow.y, 140f, 26f);
-            Rect selectNoneRect = new Rect(selectAllRect.xMax + 10f, selectRow.y, 140f, 26f);
-            Rect expandRect = new Rect(selectNoneRect.xMax + 10f, selectRow.y, 140f, 26f);
+            bool searching = search.filter.Active;
 
-            if (Utils.DisableableButton(selectAllRect, "NGP_SelectAll".Translate(), importable.Count > 0))
+            Rect controlRow = new Rect(inRect.x, subtitleRect.yMax + 4f, inRect.width, 26f);
+            Rect selectAllRect = new Rect(controlRow.x, controlRow.y, ButtonWidth, controlRow.height);
+            Rect selectNoneRect = new Rect(selectAllRect.xMax + 6f, controlRow.y, ButtonWidth, controlRow.height);
+            Rect expandRect = new Rect(selectNoneRect.xMax + 6f, controlRow.y, ButtonWidth, controlRow.height);
+            Rect searchRect = new Rect(expandRect.xMax + 10f, controlRow.y, controlRow.xMax - expandRect.xMax - 10f, controlRow.height);
+
+            EnsureRows(inRect.width - 16f);
+
+            bool anySelectable = inScope.Any(e => e.Selectable);
+            if (Utils.DisableableButton(selectAllRect, "NGP_SelectAll".Translate(), anySelectable))
             {
-                selected.AddRange(importable);
+                foreach (Entry entry in inScope)
+                {
+                    if (entry.Selectable)
+                    {
+                        selectedKeys.Add(entry.key);
+                    }
+                }
             }
 
-            if (Utils.DisableableButton(selectNoneRect, "NGP_SelectNone".Translate(), selected.Count > 0))
+            if (Utils.DisableableButton(selectNoneRect, "NGP_SelectNone".Translate(), selectedKeys.Count > 0))
             {
-                selected.Clear();
+                selectedKeys.Clear();
             }
 
-            bool anyExpanded = expanded.Count > 0;
+            bool anyExpanded = expandedColonies.Count > 0 || expandedGroups.Count > 0;
             if (Utils.DisableableButton(expandRect,
                     anyExpanded ? "NGP_CollapseAll".Translate() : "NGP_ExpandAll".Translate(),
-                    displayOrder.Count > 0))
+                    !searching && sources.Count > 0))
             {
                 if (anyExpanded)
                 {
-                    expanded.Clear();
+                    expandedColonies.Clear();
+                    expandedGroups.Clear();
                 }
                 else
                 {
-                    expanded.AddRange(displayOrder);
+                    foreach (BillSource source in sources)
+                    {
+                        if (source.capture != null)
+                        {
+                            expandedColonies.Add(source.capture);
+                        }
+
+                        expandedGroups.Add(BillsUI.GroupKey(source.capture, source.group));
+                    }
                 }
 
                 expandedVersion++;
             }
 
-            Rect footerRect = new Rect(inRect.x, inRect.yMax - Window.CloseButSize.y - 40f, inRect.width, 30f);
-            Rect outRect = new Rect(inRect.x, selectRow.yMax + 6f, inRect.width, footerRect.y - selectRow.yMax - 12f);
-            float viewWidth = outRect.width - 16f;
+            search.OnGUI(searchRect, delegate { expandedVersion++; });
 
+            Rect footerRect = new Rect(inRect.x, inRect.yMax - Window.CloseButSize.y - 40f, inRect.width, 30f);
+            float listBottom = footerRect.y - 6f;
+
+            if (otherBenches.Count > 0)
+            {
+                Rect alsoRect = new Rect(inRect.x, footerRect.y - 30f, inRect.width, 24f);
+                string benchLabel = Find.ActiveLanguageWorker.Pluralize(table.def.label, Gender.None, otherBenches.Count);
+                Widgets.CheckboxLabeled(alsoRect, "NGP_AlsoOtherBenches".Translate(otherBenches.Count, benchLabel), ref alsoOtherBenches);
+                listBottom = alsoRect.y - 6f;
+            }
+
+            Rect outRect = new Rect(inRect.x, controlRow.yMax + 6f, inRect.width, listBottom - controlRow.yMax - 6f);
+            float viewWidth = outRect.width - 16f;
             EnsureRows(viewWidth);
 
             Rect viewRect = new Rect(0f, 0f, viewWidth, contentHeight);
@@ -190,15 +286,22 @@ namespace Boundir.NewGamePlus
             int stripe = 0;
             foreach (Row row in rows)
             {
-                if (row.isSection)
+                Rect rowRect = new Rect(0f, y, viewWidth, row.height);
+                switch (row.kind)
                 {
-                    float sectionY = y;
-                    Widgets.ListSeparator(ref sectionY, viewWidth, row.text);
-                }
-                else
-                {
-                    DrawRow(new Rect(0f, y, viewWidth, row.height), row, stripe);
-                    stripe++;
+                    case RowKind.Section:
+                        float sectionY = y;
+                        Widgets.ListSeparator(ref sectionY, viewWidth, row.text);
+                        break;
+
+                    case RowKind.Record:
+                        DrawRecord(rowRect, row, stripe);
+                        stripe++;
+                        break;
+
+                    default:
+                        DrawHeader(rowRect, row, searching);
+                        break;
                 }
 
                 y += row.height;
@@ -207,19 +310,20 @@ namespace Boundir.NewGamePlus
             Widgets.EndScrollView();
 
             bool stackFull = table.billStack.Count >= BillStack.MaxCount;
+            List<Building_WorkTable> alsoTo = alsoOtherBenches ? otherBenches : null;
             float buttonWidth = (footerRect.width - 10f) / 2f;
             Rect importSelectedRect = new Rect(footerRect.x, footerRect.y, buttonWidth, 30f);
             Rect importAllRect = new Rect(importSelectedRect.xMax + 10f, footerRect.y, buttonWidth, 30f);
 
-            if (Utils.DisableableButton(importSelectedRect, "NGP_ImportSelected".Translate(selected.Count), selected.Count > 0 && !stackFull))
+            if (Utils.DisableableButton(importSelectedRect, "NGP_ImportSelected".Translate(selectedKeys.Count), selectedKeys.Count > 0 && !stackFull))
             {
-                BillPresets.ImportMany(displayOrder.Where(r => selected.Contains(r)), table);
+                BillPresets.ImportMany(entries.Where(e => selectedKeys.Contains(e.key)).Select(e => e.record), table, alsoTo);
                 Close();
             }
 
-            if (Utils.DisableableButton(importAllRect, "NGP_ImportAllBills".Translate(importable.Count), importable.Count > 0 && !stackFull))
+            if (Utils.DisableableButton(importAllRect, "NGP_ImportAllBills".Translate(importAllKeys.Count), importAllKeys.Count > 0 && !stackFull))
             {
-                BillPresets.ImportMany(displayOrder.Where(r => importable.Contains(r)), table);
+                BillPresets.ImportMany(entries.Where(e => e.Selectable).Select(e => e.record), table, alsoTo);
                 Close();
             }
 
@@ -229,50 +333,273 @@ namespace Boundir.NewGamePlus
             }
         }
 
-        private List<Row> BuildRows(List<BillSource> sources, HashSet<BillRecord> importable, float viewWidth)
+        private List<Row> BuildRows(float viewWidth)
         {
             List<Row> rows = new List<Row>();
-            object lastOwner = null;
-            bool firstSection = true;
+            inScope.Clear();
+            bool searching = search.filter.Active;
 
-            foreach (BillSource source in sources)
+            int before = rows.Count;
+            foreach (BillSource source in sources.Where(s => s.isLibrary))
             {
-                object owner = source.isLibrary ? (object)"library" : source.capture;
-                if (firstSection || owner != lastOwner)
+                List<Entry> matched = Matched(source, searching);
+                if (matched.Count > 0)
                 {
-                    rows.Add(new Row { isSection = true, height = BillsUI.SectionHeight, text = source.SectionLabel });
-                    lastOwner = owner;
-                    firstSection = false;
+                    AddGroup(rows, source, matched, 0f, searching, viewWidth);
                 }
+            }
 
-                foreach (BillRecord record in source.records)
+            if (rows.Count > before)
+            {
+                rows.Insert(before, Section("NGP_BillLibrary"));
+            }
+
+            before = rows.Count;
+            foreach (IGrouping<ColonyBillCapture, BillSource> colony in sources.Where(s => !s.isLibrary).GroupBy(s => s.capture))
+            {
+                Row header = new Row
                 {
-                    Row row = new Row
-                    {
-                        height = BillsUI.RowHeight,
-                        source = source,
-                        record = record,
-                        importable = importable.Contains(record)
-                    };
+                    kind = RowKind.ColonyHeader,
+                    height = BillsUI.GroupHeight,
+                    capture = colony.Key,
+                    entries = new List<Entry>()
+                };
+                int headerIndex = rows.Count;
+                rows.Add(header);
 
-                    if (expanded.Contains(record))
+                bool open = searching || expandedColonies.Contains(colony.Key);
+                int benchCount = 0;
+                foreach (BillSource source in colony)
+                {
+                    List<Entry> matched = Matched(source, searching);
+                    if (matched.Count == 0)
                     {
-                        row.detailLines = BillDetails.Lines(record, source.originBench,
-                            source.isLibrary ? null : source.capture.Label);
-                        row.detailHeight = BillDetails.Height(row.detailLines, viewWidth - 64f);
-                        row.height += row.detailHeight + BillsUI.DetailGap;
+                        continue;
                     }
 
-                    rows.Add(row);
+                    benchCount++;
+                    header.entries.AddRange(matched);
+                    if (open)
+                    {
+                        AddGroup(rows, source, matched, 16f, searching, viewWidth);
+                    }
+                    else
+                    {
+                        inScope.AddRange(matched);
+                    }
                 }
+
+                if (header.entries.Count == 0)
+                {
+                    rows.RemoveAt(headerIndex);
+                    continue;
+                }
+
+                header.text = "NGP_ColonyRow".Translate(colony.Key.Label, benchCount, header.entries.Count);
+            }
+
+            if (rows.Count > before)
+            {
+                rows.Insert(before, Section("NGP_BillColonies"));
             }
 
             return rows;
         }
 
-        private void DrawRow(Rect rect, Row row, int stripe)
+        private static Row Section(string key)
         {
-            BillRecord record = row.record;
+            return new Row { kind = RowKind.Section, height = BillsUI.SectionHeight, text = key.Translate() };
+        }
+
+        private List<Entry> Matched(BillSource source, bool searching)
+        {
+            List<Entry> all = entriesBySource[source];
+            return searching ? all.Where(e => search.filter.Matches(e.searchText)).ToList() : all;
+        }
+
+        private void AddGroup(List<Row> rows, BillSource source, List<Entry> matched, float indent, bool searching, float viewWidth)
+        {
+            rows.Add(new Row
+            {
+                kind = RowKind.BenchGroup,
+                height = BillsUI.GroupHeight,
+                indent = indent,
+                source = source,
+                entries = matched,
+                text = "NGP_BenchGroupRow".Translate(
+                    source.originBench != null ? source.originBench.LabelCap : (TaggedString)"?", matched.Count)
+            });
+
+            inScope.AddRange(matched);
+
+            if (!searching && !expandedGroups.Contains(BillsUI.GroupKey(source.capture, source.group)))
+            {
+                return;
+            }
+
+            foreach (Entry entry in matched)
+            {
+                Row row = new Row
+                {
+                    kind = RowKind.Record,
+                    height = BillsUI.RowHeight,
+                    indent = indent,
+                    entry = entry
+                };
+
+                if (expandedRecords.Contains(entry.record))
+                {
+                    row.detailLines = BillDetails.Lines(entry.record, source.originBench,
+                        source.isLibrary ? null : source.capture.Label);
+                    row.detailHeight = BillDetails.Height(row.detailLines, viewWidth - 64f);
+                    row.height += row.detailHeight + BillsUI.DetailGap;
+                }
+
+                rows.Add(row);
+            }
+        }
+
+        private MultiCheckboxState StateOf(List<Entry> list, out int selectable)
+        {
+            selectable = 0;
+            int on = 0;
+            foreach (Entry entry in list)
+            {
+                if (!entry.Selectable)
+                {
+                    continue;
+                }
+
+                selectable++;
+                if (selectedKeys.Contains(entry.key))
+                {
+                    on++;
+                }
+            }
+
+            if (on == 0)
+            {
+                return MultiCheckboxState.Off;
+            }
+
+            return on == selectable ? MultiCheckboxState.On : MultiCheckboxState.Partial;
+        }
+
+        private void DrawHeaderCheckbox(Rect rect, List<Entry> list)
+        {
+            MultiCheckboxState state = StateOf(list, out int selectable);
+            if (selectable == 0)
+            {
+                bool off = false;
+                Widgets.Checkbox(rect.position, ref off, BillsUI.IconSize, disabled: true);
+                return;
+            }
+
+            MultiCheckboxState next = Widgets.CheckboxMulti(rect, state);
+            if (next == state)
+            {
+                return;
+            }
+
+            foreach (Entry entry in list)
+            {
+                if (!entry.Selectable)
+                {
+                    continue;
+                }
+
+                if (next == MultiCheckboxState.On)
+                {
+                    selectedKeys.Add(entry.key);
+                }
+                else
+                {
+                    selectedKeys.Remove(entry.key);
+                }
+            }
+        }
+
+        private void DrawHeader(Rect rect, Row row, bool searching)
+        {
+            bool isColony = row.kind == RowKind.ColonyHeader;
+            if (isColony)
+            {
+                Widgets.DrawLightHighlight(rect);
+            }
+
+            Widgets.DrawHighlightIfMouseover(rect);
+
+            float x = rect.x + row.indent + 2f;
+            DrawHeaderCheckbox(new Rect(x, rect.y + 2f, BillsUI.IconSize, BillsUI.IconSize), row.entries);
+
+            Rect expandRect = new Rect(x + BillsUI.Stride, rect.y + 2f, BillsUI.IconSize, BillsUI.IconSize);
+            bool expanded = isColony
+                ? expandedColonies.Contains(row.capture)
+                : expandedGroups.Contains(BillsUI.GroupKey(row.source.capture, row.source.group));
+
+            if (!searching && BillsUI.Expander(expandRect, expanded))
+            {
+                ToggleHeader(row, expanded);
+            }
+
+            Rect labelRect = new Rect(expandRect.xMax + 6f, rect.y, rect.xMax - expandRect.xMax - 10f, rect.height);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.LabelEllipses(labelRect, row.text);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            if (!searching && Widgets.ButtonInvisible(labelRect))
+            {
+                ToggleHeader(row, expanded);
+            }
+        }
+
+        private void ToggleHeader(Row row, bool expanded)
+        {
+            if (row.kind == RowKind.ColonyHeader)
+            {
+                if (expanded)
+                {
+                    expandedColonies.Remove(row.capture);
+                }
+                else
+                {
+                    expandedColonies.Add(row.capture);
+                }
+            }
+            else
+            {
+                string key = BillsUI.GroupKey(row.source.capture, row.source.group);
+                if (expanded)
+                {
+                    expandedGroups.Remove(key);
+                }
+                else
+                {
+                    expandedGroups.Add(key);
+                }
+            }
+
+            expandedVersion++;
+        }
+
+        private void ToggleRecord(BillRecord record, bool expanded)
+        {
+            if (expanded)
+            {
+                expandedRecords.Remove(record);
+            }
+            else
+            {
+                expandedRecords.Add(record);
+            }
+
+            expandedVersion++;
+        }
+
+        private void DrawRecord(Rect rect, Row row, int stripe)
+        {
+            Entry entry = row.entry;
+            BillRecord record = entry.record;
             Rect headerRect = new Rect(rect.x, rect.y, rect.width, BillsUI.RowHeight);
 
             if (stripe % 2 == 1)
@@ -280,52 +607,50 @@ namespace Boundir.NewGamePlus
                 Widgets.DrawLightHighlight(headerRect);
             }
 
-            if (Mouse.IsOver(headerRect))
-            {
-                Widgets.DrawHighlight(headerRect);
-            }
+            Widgets.DrawHighlightIfMouseover(headerRect);
 
-            bool isSelected = selected.Contains(record);
+            float x = headerRect.x + row.indent + 4f;
+            bool isSelected = selectedKeys.Contains(entry.key);
             bool checkOn = isSelected;
-            Widgets.Checkbox(new Vector2(headerRect.x + 4f, headerRect.y + 4f), ref checkOn, BillsUI.IconSize, disabled: !row.importable);
+            Widgets.Checkbox(new Vector2(x, headerRect.y + 4f), ref checkOn, BillsUI.IconSize, disabled: !entry.importable);
             if (checkOn != isSelected)
             {
                 if (checkOn)
                 {
-                    selected.Add(record);
+                    selectedKeys.Add(entry.key);
                 }
                 else
                 {
-                    selected.Remove(record);
+                    selectedKeys.Remove(entry.key);
                 }
             }
 
-            bool isExpanded = expanded.Contains(record);
-            Rect expandRect = new Rect(headerRect.x + 32f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
-            if (BillsUI.Expander(expandRect, isExpanded, "NGP_ExpandDetailsTip"))
-            {
-                SetExpanded(record, !isExpanded);
-            }
-
-            Rect iconRect = new Rect(headerRect.x + 60f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
+            Rect iconRect = new Rect(x + BillsUI.Stride, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
             BillsUI.RecipeIcon(iconRect, record);
 
-            Rect renameRect = new Rect(headerRect.xMax - 27f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
-            Rect repeatRect = new Rect(renameRect.x - 78f, headerRect.y, 74f, headerRect.height);
+            float buttonX = headerRect.xMax;
+            Rect deleteRect = new Rect(buttonX - 27f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
+            buttonX -= BillsUI.Stride;
+            Rect renameRect = new Rect(buttonX - 27f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
+            buttonX -= BillsUI.Stride;
+            Rect expandRect = new Rect(buttonX - 27f, headerRect.y + 4f, BillsUI.IconSize, BillsUI.IconSize);
+            buttonX -= BillsUI.Stride;
+            Rect repeatRect = new Rect(buttonX - 74f, headerRect.y, 70f, headerRect.height);
             Rect labelRect = new Rect(iconRect.xMax + 6f, headerRect.y, repeatRect.x - iconRect.xMax - 10f, headerRect.height);
 
-            if (!row.importable)
+            string label = record.Label;
+            if (!entry.importable)
             {
                 GUI.color = Color.gray;
+                label += " (" + "NGP_ResearchLocked".Translate() + ")";
+            }
+            else if (entry.alreadyHere)
+            {
+                GUI.color = Color.gray;
+                label += " (" + "NGP_AlreadyHere".Translate() + ")";
             }
 
             Text.Anchor = TextAnchor.MiddleLeft;
-            string label = record.Label;
-            if (!row.importable)
-            {
-                label += " (" + "NGP_ResearchLocked".Translate() + ")";
-            }
-
             Widgets.LabelEllipses(labelRect, label);
 
             Text.Font = GameFont.Tiny;
@@ -335,9 +660,15 @@ namespace Boundir.NewGamePlus
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
 
+            bool isExpanded = expandedRecords.Contains(record);
             if (Widgets.ButtonInvisible(labelRect))
             {
-                SetExpanded(record, !isExpanded);
+                ToggleRecord(record, isExpanded);
+            }
+
+            if (BillsUI.Expander(expandRect, isExpanded, "NGP_ExpandDetailsTip"))
+            {
+                ToggleRecord(record, isExpanded);
             }
 
             if (Widgets.ButtonImage(renameRect, TexButton.Rename, Color.white, doMouseoverSound: true,
@@ -346,6 +677,17 @@ namespace Boundir.NewGamePlus
                 BillRecord toRename = record;
                 Find.WindowStack.Add(new Dialog_RenameStored<BillRecord>(toRename,
                     delegate { toRename.labelPinned = !toRename.customName.NullOrEmpty(); }));
+            }
+
+            if (Widgets.ButtonImage(deleteRect, TexButton.Delete, Color.white, doMouseoverSound: true,
+                    tooltip: "NGP_DeleteBillTip".Translate().ToString()))
+            {
+                BillRecord toDelete = record;
+                BillSource source = entry.source;
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "NGP_ConfirmDeleteBill".Translate(toDelete.Label),
+                    delegate { BillPresets.DeleteRecord(toDelete, source.group, source.capture); },
+                    destructive: true));
             }
 
             if (row.detailLines != null)

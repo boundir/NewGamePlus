@@ -141,6 +141,9 @@
     <NGP_BillStackFull>This workbench's bill list is full.</NGP_BillStackFull>
     <NGP_BillsSkipped>{0} bills were skipped (not available yet): {1}</NGP_BillsSkipped>
     <NGP_BillsImported>{0} bills imported.</NGP_BillsImported>
+    <NGP_BillsImportedMany>{0} bills imported across {1} workbenches.</NGP_BillsImportedMany>
+    <NGP_AlreadyHere>already on this workbench</NGP_AlreadyHere>
+    <NGP_AlsoOtherBenches>Also add to the {0} other {1} on this map</NGP_AlsoOtherBenches>
 
     <NGP_StorytellerTabDesc>Pre-selects the storyteller page of every new game: storyteller, difficulty - including every custom difficulty setting - reload-anytime versus commitment mode, and the anomaly playstyle. You can still change any of it before starting, and nothing here touches a game already in progress.</NGP_StorytellerTabDesc>
     <NGP_StorytellerEnable>Pre-select these on the storyteller page</NGP_StorytellerEnable>

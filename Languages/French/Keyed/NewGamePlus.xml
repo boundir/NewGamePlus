@@ -141,6 +141,9 @@
     <NGP_BillStackFull>La liste de commandes de cet établi est pleine.</NGP_BillStackFull>
     <NGP_BillsSkipped>{0} commandes ignorées (pas encore disponibles) : {1}</NGP_BillsSkipped>
     <NGP_BillsImported>{0} commandes importées.</NGP_BillsImported>
+    <NGP_BillsImportedMany>{0} commandes importées sur {1} établis.</NGP_BillsImportedMany>
+    <NGP_AlreadyHere>déjà sur cet établi</NGP_AlreadyHere>
+    <NGP_AlsoOtherBenches>Ajouter aussi aux {0} autres {1} de cette carte</NGP_AlsoOtherBenches>
 
     <NGP_StorytellerTabDesc>Présélectionne la page du narrateur de chaque nouvelle partie : narrateur, difficulté - y compris tous les réglages de difficulté personnalisée - mode rechargement libre ou engagement, et style de jeu des anomalies. Vous pouvez toujours tout modifier avant de commencer, et rien ici n'affecte une partie en cours.</NGP_StorytellerTabDesc>
     <NGP_StorytellerEnable>Présélectionner ces choix sur la page du narrateur</NGP_StorytellerEnable>

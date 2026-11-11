@@ -293,6 +293,82 @@ namespace Boundir.NewGamePlus
             data.billStamp++;
         }
 
+        public static HashSet<string> KeysOnTable(Building_WorkTable table)
+        {
+            HashSet<string> keys = new HashSet<string>();
+            foreach (Bill bill in table.billStack.Bills)
+            {
+                if (IsExportable(bill))
+                {
+                    keys.Add(BillRecordKey.For(BillRecord.FromBill((Bill_Production)bill)));
+                }
+            }
+
+            return keys;
+        }
+
+        public static List<Building_WorkTable> SameTypeTargets(Building_WorkTable table)
+        {
+            List<Building_WorkTable> targets = new List<Building_WorkTable>();
+            if (table?.Map == null)
+            {
+                return targets;
+            }
+
+            foreach (Building building in table.Map.listerBuildings.AllBuildingsColonistOfDef(table.def))
+            {
+                if (building != table && building is Building_WorkTable other)
+                {
+                    targets.Add(other);
+                }
+            }
+
+            return targets;
+        }
+
+        public static void DeleteRecord(BillRecord record, BenchBillPreset group, ColonyBillCapture owner)
+        {
+            group.bills.Remove(record);
+            if (group.bills.Count == 0)
+            {
+                DeleteGroup(group, owner);
+                return;
+            }
+
+            Commit();
+        }
+
+        public static void DeleteGroup(BenchBillPreset group, ColonyBillCapture owner)
+        {
+            PersistentData data = PersistentStore.Data;
+            if (owner == null)
+            {
+                data.billLibrary.Remove(group);
+            }
+            else
+            {
+                owner.benches.Remove(group);
+                if (owner.benches.Count == 0)
+                {
+                    data.billCaptures.Remove(owner);
+                }
+            }
+
+            Commit();
+        }
+
+        public static void DeleteCapture(ColonyBillCapture capture)
+        {
+            PersistentStore.Data.billCaptures.Remove(capture);
+            Commit();
+        }
+
+        private static void Commit()
+        {
+            PersistentStore.Data.billStamp++;
+            PersistentStore.Save();
+        }
+
         private static bool Import(BillRecord record, Building_WorkTable table)
         {
             if (table.billStack.Count >= BillStack.MaxCount)
@@ -310,13 +386,11 @@ namespace Boundir.NewGamePlus
             return true;
         }
 
-        public static void ImportMany(IEnumerable<BillRecord> records, Building_WorkTable table)
+        public static void ImportMany(IEnumerable<BillRecord> records, Building_WorkTable table, List<Building_WorkTable> alsoTo = null)
         {
-            int added = 0;
-            int noRoom = 0;
-            List<string> skipped = new List<string>();
-            HashSet<string> importedKeys = new HashSet<string>();
-
+            // The same bill can sit in the library and in several colony captures.
+            List<KeyValuePair<string, BillRecord>> distinct = new List<KeyValuePair<string, BillRecord>>();
+            HashSet<string> seen = new HashSet<string>();
             foreach (BillRecord record in records)
             {
                 if (record?.recipe == null)
@@ -324,42 +398,71 @@ namespace Boundir.NewGamePlus
                     continue;
                 }
 
-                // The same bill can sit in the library and in several colony captures.
-                if (!importedKeys.Add(BillRecordKey.For(record)))
+                string key = BillRecordKey.For(record);
+                if (seen.Add(key))
                 {
-                    continue;
+                    distinct.Add(new KeyValuePair<string, BillRecord>(key, record));
+                }
+            }
+
+            int added = 0;
+            int noRoom = 0;
+            int benches = 0;
+            HashSet<string> skipped = new HashSet<string>();
+
+            List<Building_WorkTable> targets = new List<Building_WorkTable> { table };
+            if (alsoTo != null)
+            {
+                targets.AddRange(alsoTo);
+            }
+
+            for (int t = 0; t < targets.Count; t++)
+            {
+                Building_WorkTable target = targets[t];
+                HashSet<string> present = t == 0 ? null : KeysOnTable(target);
+                int addedHere = 0;
+
+                foreach (KeyValuePair<string, BillRecord> item in distinct)
+                {
+                    if (present != null && present.Contains(item.Key))
+                    {
+                        continue;
+                    }
+
+                    if (target.billStack.Count >= BillStack.MaxCount)
+                    {
+                        noRoom++;
+                        continue;
+                    }
+
+                    if (!CanImport(item.Value, target) || !Import(item.Value, target))
+                    {
+                        skipped.Add(item.Value.Label);
+                        continue;
+                    }
+
+                    addedHere++;
                 }
 
-                if (table.billStack.Count >= BillStack.MaxCount)
+                if (addedHere > 0)
                 {
-                    noRoom++;
-                    continue;
-                }
-
-                if (!CanImport(record, table))
-                {
-                    skipped.Add(record.Label);
-                    continue;
-                }
-
-                if (Import(record, table))
-                {
-                    added++;
-                }
-                else
-                {
-                    skipped.Add(record.Label);
+                    added += addedHere;
+                    benches++;
                 }
             }
 
             if (added > 0)
             {
-                Messages.Message("NGP_BillsImported".Translate(added), MessageTypeDefOf.TaskCompletion, historical: false);
+                Messages.Message(
+                    benches > 1
+                        ? "NGP_BillsImportedMany".Translate(added, benches)
+                        : "NGP_BillsImported".Translate(added),
+                    MessageTypeDefOf.TaskCompletion, historical: false);
             }
 
             if (skipped.Count > 0)
             {
-                Messages.Message("NGP_BillsSkipped".Translate(skipped.Count, skipped.ToCommaList()), MessageTypeDefOf.RejectInput, historical: false);
+                Messages.Message("NGP_BillsSkipped".Translate(skipped.Count, skipped.ToList().ToCommaList()), MessageTypeDefOf.RejectInput, historical: false);
             }
 
             if (noRoom > 0)

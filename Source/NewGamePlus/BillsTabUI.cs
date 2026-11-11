@@ -363,12 +363,7 @@ namespace Boundir.NewGamePlus
                 ColonyBillCapture toDelete = capture;
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "NGP_ConfirmDeleteColony".Translate(toDelete.BillCount, toDelete.Label),
-                    delegate
-                    {
-                        PersistentStore.Data.billCaptures.Remove(toDelete);
-                        PersistentStore.Data.billStamp++;
-                        PersistentStore.Save();
-                    },
+                    delegate { BillPresets.DeleteCapture(toDelete); },
                     destructive: true));
             }
         }
@@ -410,24 +405,7 @@ namespace Boundir.NewGamePlus
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "NGP_ConfirmDeleteBenchGroup".Translate(toDelete.bills.Count,
                         toDelete.benchDef != null ? toDelete.benchDef.LabelCap : (TaggedString)"?"),
-                    delegate
-                    {
-                        if (owner == null)
-                        {
-                            PersistentStore.Data.billLibrary.Remove(toDelete);
-                        }
-                        else
-                        {
-                            owner.benches.Remove(toDelete);
-                            if (owner.benches.Count == 0)
-                            {
-                                PersistentStore.Data.billCaptures.Remove(owner);
-                            }
-                        }
-
-                        PersistentStore.Data.billStamp++;
-                        PersistentStore.Save();
-                    },
+                    delegate { BillPresets.DeleteGroup(toDelete, owner); },
                     destructive: true));
             }
         }
@@ -522,28 +500,7 @@ namespace Boundir.NewGamePlus
                 ColonyBillCapture owner = row.capture;
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "NGP_ConfirmDeleteBill".Translate(toDelete.Label),
-                    delegate
-                    {
-                        group.bills.Remove(toDelete);
-                        if (group.bills.Count == 0)
-                        {
-                            if (owner == null)
-                            {
-                                PersistentStore.Data.billLibrary.Remove(group);
-                            }
-                            else
-                            {
-                                owner.benches.Remove(group);
-                                if (owner.benches.Count == 0)
-                                {
-                                    PersistentStore.Data.billCaptures.Remove(owner);
-                                }
-                            }
-                        }
-
-                        PersistentStore.Data.billStamp++;
-                        PersistentStore.Save();
-                    },
+                    delegate { BillPresets.DeleteRecord(toDelete, group, owner); },
                     destructive: true));
             }
 
