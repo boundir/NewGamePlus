@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Boundir.NewGamePlus
 {
     public class Dialog_ManageStoredFoodPolicies : Dialog_ManageFoodPolicies
     {
-        private static StoredPolicyCategory<FoodPolicy> Store => PersistentStore.Data.food;
+        private static StoredPolicyCategory<FoodPolicy> Store => PersistentStore.Profile.food;
 
         public Dialog_ManageStoredFoodPolicies(FoodPolicy policy) : base(policy)
         {
@@ -18,7 +19,13 @@ namespace Boundir.NewGamePlus
             int id = Store.NextId();
             FoodPolicy policy = PolicyTransfer.MakeFreshFoodPolicy(id, "FoodPolicy".Translate() + " " + id);
             Store.policies.Add(policy);
+            Store.SetOpen(policy, open: true);
             return policy;
+        }
+
+        protected override void DoContentsRect(Rect rect)
+        {
+            base.DoContentsRect(Store.DrawOpenToggle(rect, SelectedPolicy));
         }
 
         protected override FoodPolicy GetDefaultPolicy()

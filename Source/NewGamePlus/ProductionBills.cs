@@ -1,4 +1,5 @@
 using RimWorld;
+using Verse;
 
 namespace Boundir.NewGamePlus
 {
@@ -11,12 +12,23 @@ namespace Boundir.NewGamePlus
                 return;
             }
 
-            if (NewGamePlus.settings.dropOnFloor && __result is Bill_Production bill)
+            GeneralSettings settings = PersistentStore.General;
+
+            if (__result is Bill_Production bill)
             {
-                bill.SetStoreMode(BillStoreModeDefOf.DropOnFloor);
+                BillStoreModeDef storeMode = settings.BillStoreMode;
+                if (storeMode != null)
+                {
+                    bill.SetStoreMode(storeMode);
+                }
+
+                if (bill.recipe?.workSkill != null && settings.billSkillRange != GeneralSettings.UntouchedSkillRange)
+                {
+                    bill.allowedSkillRange = settings.billSkillRange;
+                }
             }
 
-            __result.ingredientSearchRadius = NewGamePlus.settings.billSearchRadius;
+            __result.ingredientSearchRadius = settings.billSearchRadius;
         }
     }
 }

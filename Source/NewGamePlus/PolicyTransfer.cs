@@ -28,7 +28,7 @@ namespace Boundir.NewGamePlus
         {
             ApparelPolicy policy = new ApparelPolicy(id, label);
             policy.filter.SetAllow(ThingCategoryDefOf.Apparel, allow: true);
-            policy.filter.AllowedHitPointsPercents = NewGamePlus.settings.outfitsHitpoints;
+            policy.filter.AllowedHitPointsPercents = PersistentStore.General.outfitsHitpoints;
             return policy;
         }
 
@@ -97,12 +97,86 @@ namespace Boundir.NewGamePlus
             }
         }
 
-        public static void RecomputeAllowAll()
+        private static void RecomputeOpenApparel()
         {
-            PersistentData data = PersistentStore.Data;
-            RecomputeAllowAll(data.apparel, p => p.filter, ApparelDomain());
-            RecomputeAllowAll(data.food, p => p.filter, FoodDomain());
-            RecomputeAllowAll(data.reading, p => p.defFilter, ReadingDomain());
+            RecomputeAllowAll(PersistentStore.Profile.apparel, p => p.filter, ApparelDomain());
+        }
+
+        private static void RecomputeOpenFood()
+        {
+            RecomputeAllowAll(PersistentStore.Profile.food, p => p.filter, FoodDomain());
+        }
+
+        private static void RecomputeOpenReading()
+        {
+            RecomputeAllowAll(PersistentStore.Profile.reading, p => p.defFilter, ReadingDomain());
+        }
+
+        private static bool AllowInOpenPolicies<T>(StoredPolicyCategory<T> store, Func<T, ThingFilter> filterOf, List<ThingDef> items, Func<ThingDef, bool> freshAllows) where T : Policy
+        {
+            bool changed = false;
+            foreach (T policy in store.policies)
+            {
+                if (!store.IsOpen(policy))
+                {
+                    continue;
+                }
+
+                ThingFilter filter = filterOf(policy);
+                for (int i = 0; i < items.Count; i++)
+                {
+                    if (!filter.Allows(items[i]) && (freshAllows == null || freshAllows(items[i])))
+                    {
+                        filter.SetAllow(items[i], allow: true);
+                        changed = true;
+                    }
+                }
+            }
+
+            return changed;
+        }
+
+        public static bool AllowNewItems(Profile data, List<ThingDef> newItems)
+        {
+            bool changed = false;
+
+            if (data.apparel.allowAllIds.Count > 0)
+            {
+                ThingFilter fresh = MakeFreshApparelPolicy(0, "").filter;
+                changed |= AllowInOpenPolicies(data.apparel, p => p.filter, newItems, def => fresh.Allows(def));
+            }
+
+            if (data.food.allowAllIds.Count > 0)
+            {
+                ThingFilter fresh = MakeFreshFoodPolicy(0, "").filter;
+                changed |= AllowInOpenPolicies(data.food, p => p.filter, newItems, def => fresh.Allows(def));
+            }
+
+            if (data.reading.allowAllIds.Count > 0)
+            {
+                changed |= AllowInOpenPolicies(data.reading, p => p.defFilter, newItems, def => def.thingClass.SameOrSubclassOf<Book>());
+            }
+
+            return changed;
+        }
+
+        // What importing used to do for every policy that allowed everything. Runs once, for data stored before open filters tracked new items.
+        public static void ReopenOpenPoliciesOverDomain(Profile data)
+        {
+            if (data.apparel.allowAllIds.Count > 0)
+            {
+                AllowInOpenPolicies(data.apparel, p => p.filter, ApparelDomain(), null);
+            }
+
+            if (data.food.allowAllIds.Count > 0)
+            {
+                AllowInOpenPolicies(data.food, p => p.filter, FoodDomain(), null);
+            }
+
+            if (data.reading.allowAllIds.Count > 0)
+            {
+                AllowInOpenPolicies(data.reading, p => p.defFilter, ReadingDomain(), null);
+            }
         }
 
         private static T Copy<T>(T source, Func<int, string, T> create) where T : Policy
@@ -129,60 +203,46 @@ namespace Boundir.NewGamePlus
 
         public static void CaptureApparel(Game game)
         {
-            Capture(PersistentStore.Data.apparel, game.outfitDatabase.AllOutfits, (id, label) => new ApparelPolicy(id, label));
-            RecomputeAllowAll();
+            Capture(PersistentStore.Profile.apparel, game.outfitDatabase.AllOutfits, (id, label) => new ApparelPolicy(id, label));
+            RecomputeOpenApparel();
+            PawnAssignments.Apparel.ResolveAfterCapture();
         }
 
         public static void CaptureFood(Game game)
         {
-            Capture(PersistentStore.Data.food, game.foodRestrictionDatabase.AllFoodRestrictions, (id, label) => new FoodPolicy(id, label), IsIdeologyFoodPolicy);
-            RecomputeAllowAll();
+            Capture(PersistentStore.Profile.food, game.foodRestrictionDatabase.AllFoodRestrictions, (id, label) => new FoodPolicy(id, label), IsIdeologyFoodPolicy);
+            RecomputeOpenFood();
+            PawnAssignments.Food.ResolveAfterCapture();
         }
 
         public static void CaptureDrugs(Game game)
         {
-            Capture(PersistentStore.Data.drugs, game.drugPolicyDatabase.AllPolicies, (id, label) => new DrugPolicy(id, label));
+            Capture(PersistentStore.Profile.drugs, game.drugPolicyDatabase.AllPolicies, (id, label) => new DrugPolicy(id, label));
+            PawnAssignments.Drugs.ResolveAfterCapture();
         }
 
         public static void CaptureReading(Game game)
         {
-            Capture(PersistentStore.Data.reading, game.readingPolicyDatabase.AllReadingPolicies, (id, label) => new ReadingPolicy(id, label));
-            RecomputeAllowAll();
+            Capture(PersistentStore.Profile.reading, game.readingPolicyDatabase.AllReadingPolicies, (id, label) => new ReadingPolicy(id, label));
+            RecomputeOpenReading();
+            PawnAssignments.Reading.ResolveAfterCapture();
         }
 
         /// <summary>
         /// Replaces the starting policies of a freshly created game with the stored set.
         /// </summary>
         private static void Import<T>(StoredPolicyCategory<T> store, List<T> dbPolicies, Func<T> makeNew, Func<T, AcceptanceReport> tryDelete,
-            Func<T, ThingFilter> filterOf = null, Func<List<ThingDef>> domainGetter = null, Func<T, bool> keep = null) where T : Policy
+            Func<T, bool> keep = null) where T : Policy
         {
             if (!store.Active || dbPolicies.Count == 0)
             {
                 return;
             }
 
-            List<ThingDef> domain = null;
-
-            void ReopenIfAllowAll(T source, T target)
-            {
-                if (filterOf == null || domainGetter == null || !store.allowAllIds.Contains(source.id))
-                {
-                    return;
-                }
-
-                domain = domain ?? domainGetter();
-                ThingFilter filter = filterOf(target);
-                for (int i = 0; i < domain.Count; i++)
-                {
-                    filter.SetAllow(domain[i], allow: true);
-                }
-            }
-
             T stored = store.Default();
             T dbDefault = dbPolicies[0];
             dbDefault.CopyFrom(stored);
             dbDefault.label = stored.label;
-            ReopenIfAllowAll(stored, dbDefault);
 
             foreach (T policy in dbPolicies.Skip(1).ToList())
             {
@@ -203,21 +263,18 @@ namespace Boundir.NewGamePlus
                 T added = makeNew();
                 added.CopyFrom(store.policies[i]);
                 added.label = store.policies[i].label;
-                ReopenIfAllowAll(store.policies[i], added);
             }
         }
 
         public static void ImportAll(Game game)
         {
-            PersistentData data = PersistentStore.Data;
+            Profile data = PersistentStore.Profile;
 
-            Import(data.apparel, game.outfitDatabase.AllOutfits, game.outfitDatabase.MakeNewOutfit, game.outfitDatabase.TryDelete,
-                p => p.filter, ApparelDomain);
+            Import(data.apparel, game.outfitDatabase.AllOutfits, game.outfitDatabase.MakeNewOutfit, game.outfitDatabase.TryDelete);
             Import(data.food, game.foodRestrictionDatabase.AllFoodRestrictions, game.foodRestrictionDatabase.MakeNewFoodRestriction, game.foodRestrictionDatabase.TryDelete,
-                p => p.filter, FoodDomain, IsIdeologyFoodPolicy);
+                IsIdeologyFoodPolicy);
             Import(data.drugs, game.drugPolicyDatabase.AllPolicies, game.drugPolicyDatabase.MakeNewDrugPolicy, game.drugPolicyDatabase.TryDelete);
-            Import(data.reading, game.readingPolicyDatabase.AllReadingPolicies, game.readingPolicyDatabase.MakeNewReadingPolicy, game.readingPolicyDatabase.TryDelete,
-                p => p.defFilter, ReadingDomain);
+            Import(data.reading, game.readingPolicyDatabase.AllReadingPolicies, game.readingPolicyDatabase.MakeNewReadingPolicy, game.readingPolicyDatabase.TryDelete);
 
             if (data.food.Active)
             {
@@ -228,15 +285,15 @@ namespace Boundir.NewGamePlus
         // First-time editing from the main menu starts from the vanilla starting policies.
         public static void SeedApparelIfEmpty()
         {
-            if (PersistentStore.Data.apparel.Active)
+            if (PersistentStore.Profile.apparel.Active)
             {
                 return;
             }
 
             try
             {
-                Capture(PersistentStore.Data.apparel, new OutfitDatabase().AllOutfits, (id, label) => new ApparelPolicy(id, label));
-                RecomputeAllowAll();
+                Capture(PersistentStore.Profile.apparel, new OutfitDatabase().AllOutfits, (id, label) => new ApparelPolicy(id, label));
+                RecomputeOpenApparel();
             }
             catch (Exception e)
             {
@@ -246,15 +303,15 @@ namespace Boundir.NewGamePlus
 
         public static void SeedFoodIfEmpty()
         {
-            if (PersistentStore.Data.food.Active)
+            if (PersistentStore.Profile.food.Active)
             {
                 return;
             }
 
             try
             {
-                Capture(PersistentStore.Data.food, new FoodRestrictionDatabase().AllFoodRestrictions, (id, label) => new FoodPolicy(id, label), IsIdeologyFoodPolicy);
-                RecomputeAllowAll();
+                Capture(PersistentStore.Profile.food, new FoodRestrictionDatabase().AllFoodRestrictions, (id, label) => new FoodPolicy(id, label), IsIdeologyFoodPolicy);
+                RecomputeOpenFood();
             }
             catch (Exception e)
             {
@@ -264,14 +321,14 @@ namespace Boundir.NewGamePlus
 
         public static void SeedDrugsIfEmpty()
         {
-            if (PersistentStore.Data.drugs.Active)
+            if (PersistentStore.Profile.drugs.Active)
             {
                 return;
             }
 
             try
             {
-                Capture(PersistentStore.Data.drugs, new DrugPolicyDatabase().AllPolicies, (id, label) => new DrugPolicy(id, label));
+                Capture(PersistentStore.Profile.drugs, new DrugPolicyDatabase().AllPolicies, (id, label) => new DrugPolicy(id, label));
             }
             catch (Exception e)
             {
@@ -281,60 +338,71 @@ namespace Boundir.NewGamePlus
 
         public static void AfterStoredApparelEdit()
         {
-            StoredPolicyCategory<ApparelPolicy> store = PersistentStore.Data.apparel;
-            if (MatchesVanilla(store.policies, new OutfitDatabase().AllOutfits, p => FilterPolicyKey(p, p.filter)))
+            StoredPolicyCategory<ApparelPolicy> store = PersistentStore.Profile.apparel;
+            store.PruneOpenIds();
+            if (MatchesVanilla(store.policies, new OutfitDatabase().AllOutfits, p => FilterPolicyKey(p, p.filter))
+                && OpenStateUntouched(store, p => p.filter, ApparelDomain()))
             {
                 store.Clear();
             }
-            else
-            {
-                RecomputeAllowAll();
-            }
 
+            PawnAssignments.SyncAfterPolicyEdit();
             PersistentStore.Save();
         }
 
         public static void AfterStoredFoodEdit()
         {
-            StoredPolicyCategory<FoodPolicy> store = PersistentStore.Data.food;
+            StoredPolicyCategory<FoodPolicy> store = PersistentStore.Profile.food;
             List<FoodPolicy> vanilla = new FoodRestrictionDatabase().AllFoodRestrictions.Where(p => !IsIdeologyFoodPolicy(p)).ToList();
-            if (MatchesVanilla(store.policies, vanilla, p => FilterPolicyKey(p, p.filter)))
+            store.PruneOpenIds();
+            if (MatchesVanilla(store.policies, vanilla, p => FilterPolicyKey(p, p.filter))
+                && OpenStateUntouched(store, p => p.filter, FoodDomain()))
             {
                 store.Clear();
             }
-            else
-            {
-                RecomputeAllowAll();
-            }
 
+            PawnAssignments.SyncAfterPolicyEdit();
             PersistentStore.Save();
         }
 
         public static void AfterStoredDrugsEdit()
         {
-            StoredPolicyCategory<DrugPolicy> store = PersistentStore.Data.drugs;
+            StoredPolicyCategory<DrugPolicy> store = PersistentStore.Profile.drugs;
             if (MatchesVanilla(store.policies, new DrugPolicyDatabase().AllPolicies, DrugPolicyKey))
             {
                 store.Clear();
             }
 
+            PawnAssignments.SyncAfterPolicyEdit();
             PersistentStore.Save();
         }
 
         public static void AfterStoredReadingEdit()
         {
-            StoredPolicyCategory<ReadingPolicy> store = PersistentStore.Data.reading;
+            StoredPolicyCategory<ReadingPolicy> store = PersistentStore.Profile.reading;
+            store.PruneOpenIds();
             if (MatchesVanilla(store.policies, new ReadingPolicyDatabase().AllReadingPolicies,
-                p => FilterPolicyKey(p, p.defFilter) + "|" + BillRecordKey.FilterKey(p.effectFilter)))
+                    p => FilterPolicyKey(p, p.defFilter) + "|" + BillRecordKey.FilterKey(p.effectFilter))
+                && OpenStateUntouched(store, p => p.defFilter, ReadingDomain()))
             {
                 store.Clear();
             }
-            else
+
+            PawnAssignments.SyncAfterPolicyEdit();
+            PersistentStore.Save();
+        }
+
+        private static bool OpenStateUntouched<T>(StoredPolicyCategory<T> store, Func<T, ThingFilter> filterOf, List<ThingDef> domain) where T : Policy
+        {
+            foreach (T policy in store.policies)
             {
-                RecomputeAllowAll();
+                if (store.IsOpen(policy) != AllowsAllOf(filterOf(policy), domain))
+                {
+                    return false;
+                }
             }
 
-            PersistentStore.Save();
+            return true;
         }
 
         private static bool MatchesVanilla<T>(List<T> stored, List<T> vanilla, Func<T, string> key) where T : Policy
@@ -382,15 +450,15 @@ namespace Boundir.NewGamePlus
 
         public static void SeedReadingIfEmpty()
         {
-            if (PersistentStore.Data.reading.Active)
+            if (PersistentStore.Profile.reading.Active)
             {
                 return;
             }
 
             try
             {
-                Capture(PersistentStore.Data.reading, new ReadingPolicyDatabase().AllReadingPolicies, (id, label) => new ReadingPolicy(id, label));
-                RecomputeAllowAll();
+                Capture(PersistentStore.Profile.reading, new ReadingPolicyDatabase().AllReadingPolicies, (id, label) => new ReadingPolicy(id, label));
+                RecomputeOpenReading();
             }
             catch (Exception e)
             {

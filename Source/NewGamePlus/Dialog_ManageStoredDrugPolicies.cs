@@ -6,7 +6,7 @@ namespace Boundir.NewGamePlus
 {
     public class Dialog_ManageStoredDrugPolicies : Dialog_ManageDrugPolicies
     {
-        private static StoredPolicyCategory<DrugPolicy> Store => PersistentStore.Data.drugs;
+        private static StoredPolicyCategory<DrugPolicy> Store => PersistentStore.Profile.drugs;
 
         public Dialog_ManageStoredDrugPolicies(DrugPolicy policy) : base(policy)
         {

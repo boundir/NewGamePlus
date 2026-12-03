@@ -3,13 +3,53 @@
     <NewGamePlus>New Game +</NewGamePlus>
 
     <DefaultGameplaySettings>Options de jouabilité par défaut</DefaultGameplaySettings>
-    <DefaultGameplaySettingsDesc>Options de jouabilité par défaut pour chaque nouvelle partie. Les options de récompenses s'appliquent aussi aux factions rencontrées en cours de partie.</DefaultGameplaySettingsDesc>
+    <DefaultGameplaySettingsDesc>Options de jouabilité par défaut pour chaque nouvelle partie.</DefaultGameplaySettingsDesc>
+
+    <NGP_QuestRewards>Récompenses de quêtes</NGP_QuestRewards>
+    <NGP_QuestRewardsDesc>Les récompenses que les factions peuvent proposer. S'applique aux factions créées à partir de maintenant, dans les nouvelles parties comme dans celles en cours. Les factions déjà existantes conservent leur réglage.</NGP_QuestRewardsDesc>
 
     <RoyalFavorReward>Autoriser les récompenses en faveurs royales</RoyalFavorReward>
-    <RoyalFavorRewardDesc>Les factions pourront proposer des récompenses en faveurs royales.</RoyalFavorRewardDesc>
+    <RoyalFavorRewardDesc>Les factions pourront proposer des récompenses en faveurs royales, sauf si la faction a son propre réglage.</RoyalFavorRewardDesc>
 
     <GoodwillReward>Autoriser les récompenses de bonne entente</GoodwillReward>
-    <GoodwillRewardDesc>Les factions pourront proposer des récompenses améliorant votre bonne entente.</GoodwillRewardDesc>
+    <GoodwillRewardDesc>Les factions pourront proposer des récompenses améliorant votre bonne entente, sauf si la faction a son propre réglage.</GoodwillRewardDesc>
+
+    <NGP_PerFactionRewards>Par faction...</NGP_PerFactionRewards>
+    <NGP_PerFactionRewardsCount>Par faction... ({0} personnalisées)</NGP_PerFactionRewardsCount>
+    <NGP_FactionRewardsTitle>Récompenses par faction</NGP_FactionRewardsTitle>
+    <NGP_FactionRewardsDesc>Cochez Personnalisé pour donner à une faction ses propres réglages de récompenses. Toutes les autres factions suivent la première ligne. S'applique aux factions créées à partir de maintenant.</NGP_FactionRewardsDesc>
+    <NGP_AllOtherFactions>Toutes les autres factions</NGP_AllOtherFactions>
+    <NGP_AllOtherFactionsTip>Utilisé par toute faction non personnalisée, y compris celles des mods installés plus tard.</NGP_AllOtherFactionsTip>
+    <NGP_RewardsCustom>Personnalisé</NGP_RewardsCustom>
+    <NGP_RewardsCustomTip>Cochée, la faction utilise ses propres réglages au lieu de la première ligne.</NGP_RewardsCustomTip>
+    <NGP_RewardsGoodwill>Bonne entente</NGP_RewardsGoodwill>
+    <NGP_RewardsHonor>Faveur royale</NGP_RewardsHonor>
+
+    <NGP_WorldView>Vue du monde</NGP_WorldView>
+    <NGP_WorldViewDesc>L'affichage de la carte du monde dans chaque nouvelle partie.</NGP_WorldViewDesc>
+
+    <NGP_LockNorthUp>Verrouiller le nord en haut</NGP_LockNorthUp>
+    <NGP_LockNorthUpDesc>Garder le nord en haut lors des déplacements autour de la planète.</NGP_LockNorthUpDesc>
+
+    <NGP_PlanetDayNight>Jour et nuit sur la planète</NGP_PlanetDayNight>
+    <NGP_PlanetDayNightDesc>Assombrir la face nocturne de la planète.</NGP_PlanetDayNightDesc>
+
+    <NGP_ImportantIcons>Afficher les icônes importantes</NGP_ImportantIcons>
+    <NGP_ImportantIconsDesc>Afficher les icônes de vos colonies, de vos caravanes et des sites de quêtes.</NGP_ImportantIconsDesc>
+
+    <NGP_BaseIcons>Afficher les icônes des colonies</NGP_BaseIcons>
+    <NGP_BaseIconsDesc>Afficher les icônes des colonies des autres factions.</NGP_BaseIconsDesc>
+
+    <NGP_LandmarkIcons>Afficher les icônes des points d'intérêt</NGP_LandmarkIcons>
+    <NGP_LandmarkIconsDesc>Afficher les icônes des points d'intérêt.</NGP_LandmarkIconsDesc>
+
+    <NGP_WorldFeatures>Afficher les noms des régions</NGP_WorldFeatures>
+    <NGP_WorldFeaturesDesc>Afficher les noms des chaînes de montagnes, des océans et des autres régions.</NGP_WorldFeaturesDesc>
+
+    <NGP_ShowLearningHelper>Toujours afficher l'aide à l'apprentissage</NGP_ShowLearningHelper>
+    <NGP_ShowLearningHelperDesc>Garder l'aide à l'apprentissage à l'écran même quand elle n'a aucune leçon à montrer.</NGP_ShowLearningHelperDesc>
+
+    <NGP_Untouched>Inchangé</NGP_Untouched>
 
     <AutoExpandHomeArea>Étendre la zone de base automatiquement</AutoExpandHomeArea>
     <AutoExpandHomeAreaDesc>La zone de base s'étend automatiquement à la suite de nouvelles constructions.</AutoExpandHomeAreaDesc>
@@ -27,13 +67,16 @@
     <DefaultMedicineSettingsDesc>Sélectionner les préférences médicales par défaut pour chaque catégorie de pions.</DefaultMedicineSettingsDesc>
 
     <DefaultProductionSettings>Options de production par défaut</DefaultProductionSettings>
-    <DefaultProductionSettingsDesc>Options par défaut de chaque commande de production créée, dans les nouvelles parties comme dans celles en cours.</DefaultProductionSettingsDesc>
+    <DefaultProductionSettingsDesc>Options par défaut de chaque commande de production créée à la main, dans les nouvelles parties comme dans celles en cours. Les commandes enregistrées importées conservent leurs propres réglages.</DefaultProductionSettingsDesc>
 
     <Outfits>Points de vie des tenues</Outfits>
     <OutfitsDesc>Points de vie autorisés par défaut des tenues dans les nouvelles parties et pour toute nouvelle tenue. Les règles vestimentaires enregistrées conservent leurs propres plages de points de vie.</OutfitsDesc>
 
-    <DropOnFloor>Déposer au sol</DropOnFloor>
-    <DropOnFloorDesc>Déposer au sol toute nouvelle commande par défaut.</DropOnFloorDesc>
+    <NGP_BillStoreMode>Produits finis</NGP_BillStoreMode>
+    <NGP_BillStoreModeDesc>Où les nouvelles commandes envoient ce qu'elles produisent. Inchangé laisse le choix au jeu et à vos autres mods.</NGP_BillStoreModeDesc>
+
+    <NGP_BillSkillRange>Niveaux de compétence autorisés</NGP_BillSkillRange>
+    <NGP_BillSkillRangeDesc>Niveaux de compétence autorisés à travailler sur les nouvelles commandes, pour les recettes qui utilisent une compétence. 0 - 20 laisse les commandes inchangées.</NGP_BillSkillRangeDesc>
 
     <SearchRadius>Rayon de recherche des commandes</SearchRadius>
     <SearchRadiusDesc>Définir le rayon de recherche de toute nouvelle commande de production.</SearchRadiusDesc>
@@ -46,14 +89,88 @@
     <NGP_TabPolicies>Règles</NGP_TabPolicies>
     <NGP_TabBills>Commandes</NGP_TabBills>
     <NGP_TabAreas>Zones</NGP_TabAreas>
+    <NGP_TabStorage>Stockage</NGP_TabStorage>
+    <NGP_TabPawns>Pions</NGP_TabPawns>
+    <NGP_TabWorld>Monde</NGP_TabWorld>
 
-    <NGP_PoliciesTabDesc>Les règles enregistrées ici remplacent les règles par défaut de chaque nouvelle partie. Modifiez-les directement, ou capturez les règles de la partie en cours. Réinitialisez une catégorie pour revenir au comportement du jeu de base.</NGP_PoliciesTabDesc>
+    <NGP_WorldTabDesc>Préremplit la page de création du monde de chaque nouvelle partie : planète, nombre de factions, taille de la carte et saison de départ. La graine n'est jamais enregistrée. Vous pouvez toujours tout modifier sur cette page, et ce que vous y changez ne vaut que pour cette partie. Une faction d'un mod installé après l'enregistrement de ces réglages garde son nombre habituel.</NGP_WorldTabDesc>
+    <NGP_WorldEnable>Préremplir la page de création du monde avec ces réglages</NGP_WorldEnable>
+    <NGP_WorldFactions>Factions ({0} factions visibles sur {1})</NGP_WorldFactions>
+    <NGP_ConfirmCaptureWorld>Ceci remplacera les réglages de monde enregistrés par ceux du monde dans lequel vous jouez, et activera le préremplissage. La saison de départ n'est pas conservée par le jeu et reste telle qu'elle est ici. Continuer ?</NGP_ConfirmCaptureWorld>
+    <NGP_ConfirmResetWorld>Ceci désactivera le préremplissage et remettra tous les réglages de monde à l'état inchangé. Continuer ?</NGP_ConfirmResetWorld>
+
+    <NGP_PawnsTabDesc>Ce que chaque groupe de pions reçoit à la place de ce que tout le monde reçoit. C'est appliqué quand un pion rejoint la colonie ou change de groupe, dans les nouvelles parties comme dans celles en cours, et seulement tant que le pion a encore ce que son groupe précédent lui a donné : un choix fait à la main n'est jamais écrasé. Les règles et les zones sont associées par nom, donc rien ne se passe dans une partie qui n'a ni règle ni zone de ce nom.</NGP_PawnsTabDesc>
+    <NGP_Everyone>Tout le monde</NGP_Everyone>
+    <NGP_EveryoneTip>Les colons adultes, et tout groupe de pions qui n'a rien de propre dans une colonne. Pour les règles, tout le monde reçoit la règle de départ : la première de chaque type dans l'onglet Règles.</NGP_EveryoneTip>
+    <NGP_PawnGroup_Child>Enfants</NGP_PawnGroup_Child>
+    <NGP_PawnGroup_ChildTip>Les bébés et les enfants de la colonie, jusqu'à ce que le jeu les considère comme adultes à 13 ans.</NGP_PawnGroup_ChildTip>
+    <NGP_PawnGroup_Slave>Esclaves</NGP_PawnGroup_Slave>
+    <NGP_PawnGroup_SlaveTip>Les esclaves de la colonie. Un esclave affranchi passe à ce que reçoivent les colons.</NGP_PawnGroup_SlaveTip>
+    <NGP_PawnGroup_Guest>Invités</NGP_PawnGroup_Guest>
+    <NGP_PawnGroup_GuestTip>Les pions qui séjournent dans la colonie pour une quête. Un invité qui rejoint définitivement la colonie passe à ce que reçoivent les colons.</NGP_PawnGroup_GuestTip>
+    <NGP_PawnGroup_Prisoner>Prisonniers</NGP_PawnGroup_Prisoner>
+    <NGP_PawnGroup_PrisonerTip>Les prisonniers de la colonie, dès leur capture. Leurs soins médicaux se règlent dans l'onglet Général.</NGP_PawnGroup_PrisonerTip>
+    <NGP_PawnGroup_Ghoul>Goules</NGP_PawnGroup_Ghoul>
+    <NGP_PawnGroup_GhoulTip>Les goules de la colonie, y compris un colon transformé en goule.</NGP_PawnGroup_GhoulTip>
+    <NGP_PawnGroup_Animal>Animaux</NGP_PawnGroup_Animal>
+    <NGP_PawnGroup_AnimalTip>Les animaux de la colonie auxquels on peut attribuer une zone autorisée. Les animaux de pâturage ne le peuvent pas.</NGP_PawnGroup_AnimalTip>
+    <NGP_PawnGroup_Mech>Mécanoïdes</NGP_PawnGroup_Mech>
+    <NGP_PawnGroup_MechTip>Les mécanoïdes contrôlés par la colonie.</NGP_PawnGroup_MechTip>
+    <NGP_ColumnApparel>Tenue</NGP_ColumnApparel>
+    <NGP_ColumnFood>Alimentation</NGP_ColumnFood>
+    <NGP_ColumnDrugs>Drogues</NGP_ColumnDrugs>
+    <NGP_ColumnReading>Lecture</NGP_ColumnReading>
+    <NGP_ColumnArea>Zone autorisée</NGP_ColumnArea>
+    <NGP_ColumnMedicine>Médicaments transportés</NGP_ColumnMedicine>
+    <NGP_SameAsEveryone>Comme tout le monde</NGP_SameAsEveryone>
+    <NGP_SameAsEveryoneTip>Comme tout le monde : {0}</NGP_SameAsEveryoneTip>
+    <NGP_StartingPolicyTip>Tout le monde reçoit la règle de départ : {0}. Changez-la dans l'onglet Règles.</NGP_StartingPolicyTip>
+    <NGP_NoStoredPolicies>Aucune règle de ce type enregistrée (voir l'onglet Règles)</NGP_NoStoredPolicies>
+    <NGP_NoStoredAreas>Aucune zone enregistrée (voir l'onglet Zones)</NGP_NoStoredAreas>
+    <NGP_Unrestricted>Sans restriction</NGP_Unrestricted>
+    <NGP_MedicineCarried>{0} x {1}</NGP_MedicineCarried>
+
+    <NGP_BiotechSection>Biotech</NGP_BiotechSection>
+    <NGP_BiotechSectionDesc>Ces choix s'appliquent dans les nouvelles parties comme dans celles en cours, à ce qui arrive à partir de maintenant : les colons de départ, les couples qui se forment, les bébés qui naissent et les groupes de contrôle de mécanoïdes créés.</NGP_BiotechSectionDesc>
+    <NGP_StartingXenotype>Xénotype de départ</NGP_StartingXenotype>
+    <NGP_StartingXenotypeTip>Remplace le xénotype de base que le jeu donne aux colons de départ et aux nouveaux vagabonds. Les xénotypes exigés par le scénario ne sont pas modifiés, et vous pouvez toujours changer chaque pion.</NGP_StartingXenotypeTip>
+    <NGP_CustomXenotype>personnalisé</NGP_CustomXenotype>
+    <NGP_PregnancyApproach>Approche de la grossesse</NGP_PregnancyApproach>
+    <NGP_PregnancyApproachTip>Pour les couples qui n'ont pas encore d'approche. Un couple qui en a déjà une la conserve.</NGP_PregnancyApproachTip>
+    <NGP_MechFirstGroup>Mécanoïdes : premier groupe de contrôle</NGP_MechFirstGroup>
+    <NGP_MechSecondGroup>Mécanoïdes : deuxième groupe de contrôle</NGP_MechSecondGroup>
+    <NGP_MechFurtherGroups>Mécanoïdes : groupes de contrôle suivants</NGP_MechFurtherGroups>
+    <NGP_MechWorkModeTip>Le mode de travail dans lequel un nouveau groupe de contrôle démarre. Les groupes déjà existants ne sont pas modifiés.</NGP_MechWorkModeTip>
+    <NGP_FeedBirthParent>Alimentation du bébé : parent qui accouche</NGP_FeedBirthParent>
+    <NGP_FeedParentLactating>Autre parent, allaitant</NGP_FeedParentLactating>
+    <NGP_FeedParent>Autre parent, non allaitant</NGP_FeedParent>
+    <NGP_FeedOtherLactating>Autre colon, allaitant</NGP_FeedOtherLactating>
+    <NGP_FeedOther>Autre colon, non allaitant</NGP_FeedOther>
+    <NGP_BabyFeedingTip>Qui nourrit un nouveau-né, défini à la naissance du bébé. Un colon qui rejoint la colonie plus tard suit le choix habituel du jeu.</NGP_BabyFeedingTip>
+    <NGP_BabyFoods>Aliments qu'un nouveau-né peut recevoir</NGP_BabyFoods>
+    <NGP_BabyFoodsTip>Les aliments décochés ne sont pas autorisés pour les bébés qui naissent à partir de maintenant.</NGP_BabyFoodsTip>
+
+    <NGP_StorageTabDesc>Les zones de stockage et les bâtiments de stockage listés ici commencent avec ces réglages au lieu de leurs réglages habituels, dans les nouvelles parties comme dans celles en cours. Ce qui est déjà placé n'est pas modifié, et tout ce qui n'est pas listé reste inchangé. Pour capturer une vraie zone ou un vrai bâtiment, utilisez le bouton « Copier les paramètres » du jeu sur celui-ci, puis collez ici.</NGP_StorageTabDesc>
+    <NGP_NoStoredStorage>Aucun type de bâtiment enregistré. Tous les bâtiments de stockage sont inchangés.</NGP_NoStoredStorage>
+    <NGP_AddStorageBuilding>Ajouter un type de bâtiment...</NGP_AddStorageBuilding>
+    <NGP_NoStorageBuildingLeft>Tous les bâtiments de stockage sont déjà listés</NGP_NoStorageBuildingLeft>
+    <NGP_StorageRowSummary>{0} - {1} autorisés</NGP_StorageRowSummary>
+    <NGP_PasteStorage>Coller les réglages copiés</NGP_PasteStorage>
+    <NGP_PasteStorageTip>Remplacer ces réglages enregistrés par les derniers copiés en jeu avec « Copier les paramètres ».</NGP_PasteStorageTip>
+    <NGP_PasteStorageNothingTip>Rien n'a encore été copié. En jeu, sélectionnez un bâtiment de stockage ou une zone de stockage et utilisez « Copier les paramètres ».</NGP_PasteStorageNothingTip>
+    <NGP_RemoveStoredStorageTip>Retirer ces réglages enregistrés. Cette zone ou ce type de bâtiment redevient inchangé.</NGP_RemoveStoredStorageTip>
+    <NGP_ConfirmResetStorage>Ceci supprimera les réglages enregistrés de toutes les zones de stockage et de tous les types de bâtiments de ce profil. Ils seront de nouveau placés inchangés. La bibliothèque de stockage n'est pas affectée. Continuer ?</NGP_ConfirmResetStorage>
+
+    <NGP_OpenFilter>Ouvert</NGP_OpenFilter>
+    <NGP_OpenFilterTip>Ouvert : les objets des mods installés plus tard sont automatiquement autorisés ici, quand le jeu les autoriserait sans New Game Plus.\n\nFermé : le filtre reste exactement tel qu'enregistré.</NGP_OpenFilterTip>
+
+    <NGP_PoliciesTabDesc>Les règles enregistrées ici remplacent les règles par défaut de chaque nouvelle partie. Modifiez-les directement, ou capturez les règles de la partie en cours. Réinitialisez une catégorie pour la laisser inchangée. Dans l'éditeur, chaque règle a une case Ouvert : une règle ouverte accepte aussi les objets des mods installés plus tard.</NGP_PoliciesTabDesc>
     <NGP_ApparelPolicies>Règles vestimentaires</NGP_ApparelPolicies>
     <NGP_FoodPolicies>Règles alimentaires</NGP_FoodPolicies>
     <NGP_DrugPolicies>Règles de consommation de drogues</NGP_DrugPolicies>
     <NGP_ReadingPolicies>Règles de lecture</NGP_ReadingPolicies>
     <NGP_StoredCount>Enregistrées : {0} règles</NGP_StoredCount>
-    <NGP_UsingVanilla>Non personnalisées (jeu de base)</NGP_UsingVanilla>
+    <NGP_UsingVanilla>Inchangées</NGP_UsingVanilla>
     <NGP_EditPolicies>Modifier...</NGP_EditPolicies>
     <NGP_CaptureFromGame>Capturer depuis la partie en cours</NGP_CaptureFromGame>
     <NGP_ResetToVanilla>Réinitialiser</NGP_ResetToVanilla>
@@ -63,7 +180,7 @@
     <NGP_CannotDeleteLastPolicy>Impossible de supprimer la dernière règle enregistrée. Utilisez « Réinitialiser » dans les options du mod.</NGP_CannotDeleteLastPolicy>
     <NGP_CannotDeleteDefaultPolicy>Impossible de supprimer la règle par défaut. Définissez d'abord une autre règle par défaut.</NGP_CannotDeleteDefaultPolicy>
 
-    <NGP_BillsTabDesc>À chaque sauvegarde, les commandes des établis de cette colonie sont capturées dans son propre groupe ci-dessous - les autres colonies ne sont pas touchées. Modifier une commande en jeu met à jour sa copie enregistrée ; les commandes supprimées en jeu restent ici jusqu'à ce que vous les retiriez. Conservez définitivement les commandes qui vous plaisent dans la bibliothèque. Dans n'importe quelle partie, utilisez le bouton d'import dans l'onglet Commandes d'un établi pour les récupérer.</NGP_BillsTabDesc>
+    <NGP_BillsTabDesc>Les commandes sont communes à tous les profils. À chaque sauvegarde, les commandes des établis de cette colonie sont capturées dans son propre groupe ci-dessous - les autres colonies ne sont pas touchées. Modifier une commande en jeu met à jour sa copie enregistrée ; les commandes supprimées en jeu restent ici jusqu'à ce que vous les retiriez. Conservez définitivement les commandes qui vous plaisent dans la bibliothèque. Dans n'importe quelle partie, utilisez le bouton d'import dans l'onglet Commandes d'un établi pour les récupérer.</NGP_BillsTabDesc>
     <NGP_CaptureOnSave>Capturer les commandes d'établi de la colonie à chaque sauvegarde</NGP_CaptureOnSave>
     <NGP_CaptureOnSaveDesc>Désactivé, les colonies ne sont capturées qu'avec le bouton ci-dessous.</NGP_CaptureOnSaveDesc>
 
@@ -159,9 +276,127 @@
     <NGP_ConfirmCaptureStoryteller>Les réglages de narrateur enregistrés seront remplacés par ceux de la partie en cours. Continuer ?</NGP_ConfirmCaptureStoryteller>
     <NGP_ConfirmResetStoryteller>Les réglages de narrateur enregistrés seront effacés. La page du narrateur d'une nouvelle partie posera toutes les questions comme d'habitude. Continuer ?</NGP_ConfirmResetStoryteller>
 
-    <NGP_AreasTabDesc>Ces zones autorisées sont créées (vides) sur la carte de départ de chaque nouvelle partie, à côté de la zone de départ du jeu. Seuls les noms et les couleurs sont conservés : les cases peintes appartiennent à une carte spécifique. Le jeu autorise au maximum 10 zones autorisées par carte.</NGP_AreasTabDesc>
+    <NGP_AreasTabDesc>Ces zones autorisées sont créées (vides) sur chaque carte de colonie : la carte de départ d'une nouvelle partie, et toute carte qui devient une colonie à partir de maintenant, y compris dans les parties en cours. Seuls les noms et les couleurs sont conservés : les cases peintes appartiennent à une carte spécifique. Une zone vide ne restreint personne. Le jeu autorise au maximum 10 zones autorisées par carte.</NGP_AreasTabDesc>
     <NGP_ConfirmCaptureAreas>Ceci remplacera les zones enregistrées par les zones autorisées de la partie en cours. Continuer ?</NGP_ConfirmCaptureAreas>
     <NGP_AreaColorTip>Cliquez pour changer la couleur.</NGP_AreaColorTip>
     <NGP_AddArea>Ajouter une zone</NGP_AddArea>
     <NGP_NewAreaName>Zone</NGP_NewAreaName>
+
+    <NGP_Profile>Profil :</NGP_Profile>
+    <NGP_ProfileTip>Tout ce qui figure dans ces onglets, sauf Commandes, appartient au profil actif. Choisissez un autre profil pour le modifier et l'utiliser pour la prochaine nouvelle partie.</NGP_ProfileTip>
+    <NGP_ProfileTipInGame>Cette partie utilise le profil actif. En choisir un autre fait que cette partie l'utilise désormais. Rien de ce qui a déjà été donné aux pions, aux cartes ou aux bâtiments n'est refait.</NGP_ProfileTipInGame>
+    <NGP_ProfileActiveEntry>{0} (actif)</NGP_ProfileActiveEntry>
+    <NGP_ProfileNew>Nouveau</NGP_ProfileNew>
+    <NGP_ProfileNewTip>Créer un profil vide et l'activer.</NGP_ProfileNewTip>
+    <NGP_ProfileNewName>Profil</NGP_ProfileNewName>
+    <NGP_ProfileDuplicate>Dupliquer</NGP_ProfileDuplicate>
+    <NGP_ProfileDuplicateTip>Copier le profil actif sous un nouveau nom et activer la copie.</NGP_ProfileDuplicateTip>
+    <NGP_ProfileRename>Renommer</NGP_ProfileRename>
+    <NGP_ProfileRenameTip>Renommer le profil actif. Les parties qui l'utilisent continuent de l'utiliser.</NGP_ProfileRenameTip>
+    <NGP_ProfileDelete>Supprimer</NGP_ProfileDelete>
+    <NGP_ProfileDeleteTip>Supprimer le profil actif et son fichier.</NGP_ProfileDeleteTip>
+    <NGP_ProfileDeleteLastTip>Le dernier profil ne peut pas être supprimé.</NGP_ProfileDeleteLastTip>
+    <NGP_ProfileOpenFolder>Ouvrir le dossier</NGP_ProfileOpenFolder>
+    <NGP_ProfileOpenFolderTip>Ouvrir le dossier qui contient un fichier par profil. Copiez un fichier pour partager ou sauvegarder un profil. Déposez-en un et il sera listé à la prochaine ouverture de cette fenêtre. Les commandes ne font pas partie d'un profil.</NGP_ProfileOpenFolderTip>
+    <NGP_ConfirmDeleteProfile>Supprimer le profil « {0} » et son fichier ? Les parties qui l'utilisaient utiliseront le profil actif.</NGP_ConfirmDeleteProfile>
+    <NGP_ProfileNameEmpty>Un profil doit avoir un nom.</NGP_ProfileNameEmpty>
+    <NGP_ProfileNameInvalid>Ce nom ne peut pas servir de nom de fichier.</NGP_ProfileNameInvalid>
+    <NGP_ProfileNameTaken>Un profil porte déjà ce nom.</NGP_ProfileNameTaken>
+    <NGP_ProfileActionFailed>L'opération a échoué. Le journal contient les détails.</NGP_ProfileActionFailed>
+    <NGP_ProfileSwitchedInGame>Cette partie utilise désormais le profil « {0} ». Rien de ce qui a déjà été donné n'est modifié.</NGP_ProfileSwitchedInGame>
+    <NGP_ProfileOfGameActivated>Cette partie utilise le profil « {0} », qui est maintenant actif.</NGP_ProfileOfGameActivated>
+    <NGP_ProfileOfGameMissing>Le profil utilisé par cette partie n'existe plus. Elle utilise désormais « {0} ».</NGP_ProfileOfGameMissing>
+
+    <NGP_TabWork>Travail</NGP_TabWork>
+    <NGP_TabFarming>Élevage et cultures</NGP_TabFarming>
+    <NGP_NeedRunningGame>Nécessite une partie en cours.</NGP_NeedRunningGame>
+    <NGP_On>Oui</NGP_On>
+    <NGP_Off>Non</NGP_Off>
+    <NGP_UntouchedValue>Inchangé ({0})</NGP_UntouchedValue>
+
+    <NGP_ColumnSchedule>Emploi du temps</NGP_ColumnSchedule>
+    <NGP_ColumnThreat>Réaction aux menaces</NGP_ColumnThreat>
+    <NGP_ColumnSelfTend>Se soigner seul</NGP_ColumnSelfTend>
+    <NGP_EveryoneSettingsTip>Les colons adultes, et tout groupe de pions qui n'a rien de propre dans une colonne. La réaction aux menaces se trouvait dans l'onglet Général et s'applique comme avant : aux colons de départ et à tous ceux qui rejoignent ensuite.</NGP_EveryoneSettingsTip>
+    <NGP_NightOwls>Oiseaux de nuit</NGP_NightOwls>
+    <NGP_NightOwlsTip>Les pions qui ont le trait oiseau de nuit, quel que soit leur groupe. Seul leur emploi du temps vient de cette ligne. Tout le reste vient toujours de leur groupe.</NGP_NightOwlsTip>
+    <NGP_SameAsPawnGroup>Comme leur groupe de pions</NGP_SameAsPawnGroup>
+    <NGP_ScheduleCellTip>Cliquez pour modifier cet emploi du temps.</NGP_ScheduleCellTip>
+    <NGP_ScheduleCellInheritedTip>{0}. Cliquez pour donner à cette ligne son propre emploi du temps.</NGP_ScheduleCellInheritedTip>
+    <NGP_EditScheduleTitle>Emploi du temps : {0}</NGP_EditScheduleTitle>
+    <NGP_PasteSchedule>Coller l'emploi du temps copié</NGP_PasteSchedule>
+    <NGP_PasteScheduleTip>Utiliser l'emploi du temps copié en dernier avec le bouton de copie de l'onglet des emplois du temps du jeu.</NGP_PasteScheduleTip>
+    <NGP_PasteScheduleNothingTip>Rien n'a encore été copié. En jeu, utilisez le bouton de copie à côté d'un pion dans l'onglet des emplois du temps.</NGP_PasteScheduleNothingTip>
+
+    <NGP_WorkTabDesc>Les priorités que reçoit le travail d'un pion quand il rejoint la colonie, change de groupe, ou quand un type de travail lui devient accessible (un enfant qui grandit, un esclave affranchi). Une priorité fixée à la main n'est jamais écrasée. Cela épargne le premier passage dans l'onglet Travail et ne remplace pas la gestion des priorités. Un nombre active le travail pour tout pion capable de le faire. Avec les priorités manuelles désactivées, n'importe quel nombre signifie simplement activé.</NGP_WorkTabDesc>
+    <NGP_WorkTableEveryoneTip>Le tableau que reçoivent les colons adultes, et celui sur lequel les autres tableaux se rabattent.</NGP_WorkTableEveryoneTip>
+    <NGP_WorkTableGroupTip>Ce que ce groupe de pions reçoit à la place de tout le monde. Une case laissée telle quelle suit le tableau de tout le monde.</NGP_WorkTableGroupTip>
+    <NGP_BasicWork>Travail de base</NGP_BasicWork>
+    <NGP_BasicWorkTip>Les travaux qui n'utilisent aucune compétence.</NGP_BasicWorkTip>
+    <NGP_SkilledWork>Travail qualifié</NGP_SkilledWork>
+    <NGP_SkilledWorkTip>Les travaux qui utilisent au moins une compétence. Ils ont une valeur pour les pions qui ont une passion dans l'une de leurs compétences, et une autre pour ceux qui n'en ont pas.</NGP_SkilledWorkTip>
+    <NGP_WorkValue>Tout régler</NGP_WorkValue>
+    <NGP_WorkValueTip>Régler tous les travaux de base d'un coup.</NGP_WorkValueTip>
+    <NGP_WithPassion>Avec passion</NGP_WithPassion>
+    <NGP_WithPassionTip>Pour les pions qui ont une passion, mineure ou ardente, dans l'une des compétences du travail. Cliquez pour régler toute la colonne d'un coup.</NGP_WithPassionTip>
+    <NGP_WithoutPassion>Sans passion</NGP_WithoutPassion>
+    <NGP_WithoutPassionTip>Pour les pions qui n'ont de passion dans aucune des compétences du travail. Cliquez pour régler toute la colonne d'un coup.</NGP_WithoutPassionTip>
+    <NGP_OrFromSkill>Ou à partir du niveau</NGP_OrFromSkill>
+    <NGP_OrFromSkillTip>Un pion qui atteint ce niveau dans l'une des compétences du travail est traité comme s'il avait la passion.</NGP_OrFromSkillTip>
+    <NGP_SkillAtLeast>{0}+</NGP_SkillAtLeast>
+    <NGP_SkillNotUsed>Non utilisé</NGP_SkillNotUsed>
+    <NGP_WorkOff>Désactivé</NGP_WorkOff>
+    <NGP_WorkPriority>Priorité {0}</NGP_WorkPriority>
+    <NGP_WorkUsesSkills>Utilise : {0}</NGP_WorkUsesSkills>
+    <NGP_BrawlersDoNotHunt>Les bagarreurs ne chassent pas</NGP_BrawlersDoNotHunt>
+    <NGP_BrawlersDoNotHuntTip>La chasse est désactivée pour les pions qui ont le trait bagarreur, quoi que disent les tableaux.</NGP_BrawlersDoNotHuntTip>
+    <NGP_ResetWorkTable>Réinitialiser ce tableau</NGP_ResetWorkTable>
+    <NGP_ConfirmResetWorkTable>Ceci videra le tableau de travail de « {0} ». Continuer ?</NGP_ConfirmResetWorkTable>
+
+    <NGP_StorageZones>Zones de stockage</NGP_StorageZones>
+    <NGP_StorageZonesTip>Les réglages avec lesquels commence une zone de stockage que vous tracez. Les zones que le jeu crée lui-même restent inchangées.</NGP_StorageZonesTip>
+    <NGP_StorageBuildings>Types de bâtiments</NGP_StorageBuildings>
+    <NGP_StorageBuildingsTip>Les réglages avec lesquels un bâtiment de stockage de ce type est placé.</NGP_StorageBuildingsTip>
+    <NGP_StorageLibrary>Bibliothèque de stockage (commune à tous les profils)</NGP_StorageLibrary>
+    <NGP_StorageLibraryTip>Des réglages de stockage nommés que vous gardez dans toutes les parties et tous les profils. En jeu, sélectionnez une zone de stockage ou un bâtiment de stockage et utilisez « Coller un réglage enregistré... » pour en appliquer un.</NGP_StorageLibraryTip>
+    <NGP_StorageLibraryEmpty>La bibliothèque de stockage est vide. Ajoutez une entrée avec le bouton ci-dessous.</NGP_StorageLibraryEmpty>
+    <NGP_AddToStorageLibrary>Ajouter à la bibliothèque...</NGP_AddToStorageLibrary>
+    <NGP_AddToStorageLibraryTip>Ajouter une entrée nommée contenant les réglages copiés en dernier en jeu avec « Copier les paramètres ».</NGP_AddToStorageLibraryTip>
+    <NGP_AddToStorageLibraryNothingCopiedTip>Rien n'a encore été copié en jeu : la nouvelle entrée commence comme une simple zone de stockage, à modifier ensuite.</NGP_AddToStorageLibraryNothingCopiedTip>
+    <NGP_StorageLibraryNewName>Stockage</NGP_StorageLibraryNewName>
+    <NGP_StorageLibraryNameEmpty>Une entrée doit avoir un nom.</NGP_StorageLibraryNameEmpty>
+    <NGP_StorageLibraryNameTaken>Une entrée porte déjà ce nom.</NGP_StorageLibraryNameTaken>
+    <NGP_RenameStorageLibraryTip>Renommer cette entrée.</NGP_RenameStorageLibraryTip>
+    <NGP_RemoveStorageLibraryTip>Retirer cette entrée de la bibliothèque de stockage.</NGP_RemoveStorageLibraryTip>
+    <NGP_ConfirmRemoveStorageLibrary>Retirer « {0} » de la bibliothèque de stockage ? Les stockages sur lesquels elle a été collée ne sont pas affectés.</NGP_ConfirmRemoveStorageLibrary>
+    <NGP_PasteStored>Coller un réglage enregistré...</NGP_PasteStored>
+    <NGP_PasteStoredDesc>Remplacer ces réglages de stockage par une entrée de la bibliothèque de stockage de New Game Plus.</NGP_PasteStoredDesc>
+    <NGP_PastedStored>Réglages de stockage « {0} » collés.</NGP_PastedStored>
+
+    <NGP_FarmingTabDesc>Ce avec quoi commencent les nouvelles zones de culture, les bâtiments de culture et les cartes de colonie. Rien de ce qui est déjà placé ou réglé n'est modifié.</NGP_FarmingTabDesc>
+    <NGP_GrowingZones>Nouvelles zones de culture</NGP_GrowingZones>
+    <NGP_GrowingZonesTip>S'applique aux zones de culture que vous tracez. Si la plante enregistrée ne peut pas encore être semée dans cette partie, ou si la zone est entièrement polluée, le jeu choisit la plante comme d'habitude.</NGP_GrowingZonesTip>
+    <NGP_GrowingZonePlant>Plante</NGP_GrowingZonePlant>
+    <NGP_GrowingZoneAllowSow>Autoriser les semis</NGP_GrowingZoneAllowSow>
+    <NGP_GrowingZoneAllowCut>Autoriser la coupe</NGP_GrowingZoneAllowCut>
+    <NGP_GrowerBuildings>Bâtiments de culture</NGP_GrowerBuildings>
+    <NGP_GrowerBuildingsTip>La plante avec laquelle un bâtiment de culture est placé. Seules les plantes qui ne demandent aucune recherche sont proposées, car la recherche ne peut pas être vérifiée ici pour chaque partie.</NGP_GrowerBuildingsTip>
+    <NGP_NoGrowerBuildings>Aucun bâtiment de culture trouvé.</NGP_NoGrowerBuildings>
+    <NGP_AutoSlaughter>Abattage automatique</NGP_AutoSlaughter>
+    <NGP_AutoSlaughterTip>Les limites données à une carte quand elle devient une carte de colonie, pour les types d'animaux encore inchangés sur celle-ci. Un champ vide signifie aucune limite. Une colonie déjà en cours n'est pas modifiée.</NGP_AutoSlaughterTip>
+    <NGP_SlaughterTotal>Total</NGP_SlaughterTotal>
+    <NGP_SlaughterMales>Mâles</NGP_SlaughterMales>
+    <NGP_SlaughterYoungMales>Jeunes mâles</NGP_SlaughterYoungMales>
+    <NGP_SlaughterFemales>Femelles</NGP_SlaughterFemales>
+    <NGP_SlaughterYoungFemales>Jeunes femelles</NGP_SlaughterYoungFemales>
+    <NGP_SlaughterPregnant>Gestantes</NGP_SlaughterPregnant>
+    <NGP_SlaughterBonded>Liés</NGP_SlaughterBonded>
+    <NGP_NoStoredSlaughter>Aucune limite d'abattage automatique enregistrée.</NGP_NoStoredSlaughter>
+    <NGP_AddSlaughterAnimal>Ajouter un type d'animal...</NGP_AddSlaughterAnimal>
+    <NGP_NoSlaughterAnimalLeft>Tous les types d'animaux sont déjà listés.</NGP_NoSlaughterAnimalLeft>
+    <NGP_CaptureSlaughter>Capturer depuis la carte actuelle</NGP_CaptureSlaughter>
+    <NGP_CaptureSlaughterTip>Enregistrer les limites de chaque type d'animal qui en a sur la carte actuelle. Les autres types d'animaux enregistrés ne sont pas touchés.</NGP_CaptureSlaughterTip>
+    <NGP_CapturedSlaughter>Limites d'abattage automatique capturées pour {0} types d'animaux.</NGP_CapturedSlaughter>
+    <NGP_RemoveSlaughterTip>Retirer les limites enregistrées de ce type d'animal.</NGP_RemoveSlaughterTip>
+    <NGP_ConfirmResetSlaughter>Ceci supprimera toutes les limites d'abattage automatique enregistrées. Continuer ?</NGP_ConfirmResetSlaughter>
 </LanguageData>

@@ -10,7 +10,7 @@ namespace Boundir.NewGamePlus
 
         public static void ApplyPreset(Page_SelectStoryteller __instance, ref StorytellerDef ___storyteller, ref DifficultyDef ___difficulty, ref Difficulty ___difficultyValues)
         {
-            StorytellerPreset preset = PersistentStore.Data.storytellerPreset;
+            StorytellerPreset preset = PersistentStore.Profile.storytellerPreset;
             if (preset == null || !preset.enabled)
             {
                 return;
@@ -50,7 +50,7 @@ namespace Boundir.NewGamePlus
                 return;
             }
 
-            StorytellerPreset preset = PersistentStore.Data.storytellerPreset;
+            StorytellerPreset preset = PersistentStore.Profile.storytellerPreset;
 
             preset.enabled = true;
             preset.storyteller = storyteller.def;

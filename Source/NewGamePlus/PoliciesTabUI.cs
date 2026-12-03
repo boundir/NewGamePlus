@@ -19,7 +19,7 @@ namespace Boundir.NewGamePlus
             GUI.color = Color.white;
             list.Gap();
 
-            PersistentData data = PersistentStore.Data;
+            Profile data = PersistentStore.Profile;
 
             DrawCategory(list, "NGP_ApparelPolicies", data.apparel.Active, data.apparel.policies.Count,
                 openEditor: delegate
@@ -79,7 +79,7 @@ namespace Boundir.NewGamePlus
             Rect captureRect = new Rect(editRect.xMax + 10f, row.y, width, 30f);
             Rect resetRect = new Rect(captureRect.xMax + 10f, row.y, width, 30f);
 
-            if (Widgets.ButtonText(editRect, "NGP_EditPolicies".Translate()))
+            if (Utils.DisableableButton(editRect, "NGP_EditPolicies".Translate(), FilterTreeGuard.CanEditFilters))
             {
                 openEditor();
             }
@@ -106,6 +106,7 @@ namespace Boundir.NewGamePlus
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("NGP_ConfirmResetPolicies".Translate(), delegate
                 {
                     reset();
+                    PawnAssignments.SyncAfterPolicyEdit();
                     PersistentStore.Save();
                 }));
             }

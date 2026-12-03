@@ -3,13 +3,53 @@
     <NewGamePlus>New Game +</NewGamePlus>
 
     <DefaultGameplaySettings>Default gameplay settings</DefaultGameplaySettings>
-    <DefaultGameplaySettingsDesc>Default gameplay settings for every new game. The reward settings also apply to factions met while playing.</DefaultGameplaySettingsDesc>
+    <DefaultGameplaySettingsDesc>Default gameplay settings for every new game.</DefaultGameplaySettingsDesc>
+
+    <NGP_QuestRewards>Quest rewards</NGP_QuestRewards>
+    <NGP_QuestRewardsDesc>Which rewards factions may offer. Applies to factions created from now on, in new games and in games already running. Factions that already exist keep their setting.</NGP_QuestRewardsDesc>
 
     <RoyalFavorReward>Allow Royal Favor rewards</RoyalFavorReward>
-    <RoyalFavorRewardDesc>Factions can reward you with Royal Favors.</RoyalFavorRewardDesc>
+    <RoyalFavorRewardDesc>Factions can reward you with Royal Favors, unless the faction has its own setting.</RoyalFavorRewardDesc>
 
     <GoodwillReward>Allow Goodwill rewards</GoodwillReward>
-    <GoodwillRewardDesc>Factions can reward you with Goodwill.</GoodwillRewardDesc>
+    <GoodwillRewardDesc>Factions can reward you with Goodwill, unless the faction has its own setting.</GoodwillRewardDesc>
+
+    <NGP_PerFactionRewards>Per faction...</NGP_PerFactionRewards>
+    <NGP_PerFactionRewardsCount>Per faction... ({0} custom)</NGP_PerFactionRewardsCount>
+    <NGP_FactionRewardsTitle>Rewards per faction</NGP_FactionRewardsTitle>
+    <NGP_FactionRewardsDesc>Tick Custom to give a faction its own reward settings. Every other faction follows the first row. Applies to factions created from now on.</NGP_FactionRewardsDesc>
+    <NGP_AllOtherFactions>All other factions</NGP_AllOtherFactions>
+    <NGP_AllOtherFactionsTip>Used by every faction that is not set to Custom, including factions from mods you install later.</NGP_AllOtherFactionsTip>
+    <NGP_RewardsCustom>Custom</NGP_RewardsCustom>
+    <NGP_RewardsCustomTip>Ticked, the faction uses its own settings instead of the first row.</NGP_RewardsCustomTip>
+    <NGP_RewardsGoodwill>Goodwill</NGP_RewardsGoodwill>
+    <NGP_RewardsHonor>Royal Favor</NGP_RewardsHonor>
+
+    <NGP_WorldView>World view</NGP_WorldView>
+    <NGP_WorldViewDesc>How the world map is displayed in every new game.</NGP_WorldViewDesc>
+
+    <NGP_LockNorthUp>Lock north up</NGP_LockNorthUp>
+    <NGP_LockNorthUpDesc>Keep north at the top when moving around the planet.</NGP_LockNorthUpDesc>
+
+    <NGP_PlanetDayNight>Day and night on the planet</NGP_PlanetDayNight>
+    <NGP_PlanetDayNightDesc>Darken the night side of the planet.</NGP_PlanetDayNightDesc>
+
+    <NGP_ImportantIcons>Show important icons</NGP_ImportantIcons>
+    <NGP_ImportantIconsDesc>Show the icons of your colonies, caravans and quest sites.</NGP_ImportantIconsDesc>
+
+    <NGP_BaseIcons>Show settlement icons</NGP_BaseIcons>
+    <NGP_BaseIconsDesc>Show the icons of other factions' settlements.</NGP_BaseIconsDesc>
+
+    <NGP_LandmarkIcons>Show landmark icons</NGP_LandmarkIcons>
+    <NGP_LandmarkIconsDesc>Show the icons of landmarks.</NGP_LandmarkIconsDesc>
+
+    <NGP_WorldFeatures>Show region names</NGP_WorldFeatures>
+    <NGP_WorldFeaturesDesc>Show the names of mountain ranges, oceans and other regions.</NGP_WorldFeaturesDesc>
+
+    <NGP_ShowLearningHelper>Always show the learning helper</NGP_ShowLearningHelper>
+    <NGP_ShowLearningHelperDesc>Keep the learning helper on screen even when it has no lesson to show.</NGP_ShowLearningHelperDesc>
+
+    <NGP_Untouched>Untouched</NGP_Untouched>
 
     <AutoExpandHomeArea>Automatically expand Home area</AutoExpandHomeArea>
     <AutoExpandHomeAreaDesc>Home area will automatically expand around new constructions.</AutoExpandHomeAreaDesc>
@@ -27,13 +67,16 @@
     <DefaultMedicineSettingsDesc>Choose the default medical care for each pawn category.</DefaultMedicineSettingsDesc>
 
     <DefaultProductionSettings>Default production settings</DefaultProductionSettings>
-    <DefaultProductionSettingsDesc>Default settings for every production bill you create, in new games and in games already running.</DefaultProductionSettingsDesc>
+    <DefaultProductionSettingsDesc>Default settings for every production bill you create by hand, in new games and in games already running. Imported stored bills keep their own settings.</DefaultProductionSettingsDesc>
 
     <Outfits>Outfit hit points</Outfits>
     <OutfitsDesc>Default allowed hit points for outfits in new games and for newly created outfits. Stored apparel policies keep their own saved hit point ranges.</OutfitsDesc>
 
-    <DropOnFloor>Drop on the floor</DropOnFloor>
-    <DropOnFloorDesc>Default bill policy to drop on floor instead of best stockpile.</DropOnFloorDesc>
+    <NGP_BillStoreMode>Finished products</NGP_BillStoreMode>
+    <NGP_BillStoreModeDesc>Where new bills send what they produce. Untouched leaves the choice to the game and your other mods.</NGP_BillStoreModeDesc>
+
+    <NGP_BillSkillRange>Allowed skill range</NGP_BillSkillRange>
+    <NGP_BillSkillRangeDesc>Skill levels allowed to work on new bills, for recipes that use a skill. 0 - 20 leaves bills untouched.</NGP_BillSkillRangeDesc>
 
     <SearchRadius>Bill search radius</SearchRadius>
     <SearchRadiusDesc>Sets the default search radius for new production bills.</SearchRadiusDesc>
@@ -46,24 +89,98 @@
     <NGP_TabPolicies>Policies</NGP_TabPolicies>
     <NGP_TabBills>Bills</NGP_TabBills>
     <NGP_TabAreas>Areas</NGP_TabAreas>
+    <NGP_TabStorage>Storage</NGP_TabStorage>
+    <NGP_TabPawns>Pawns</NGP_TabPawns>
+    <NGP_TabWorld>World</NGP_TabWorld>
 
-    <NGP_PoliciesTabDesc>Policies stored here replace the default policies of every new game. Edit them directly, or capture the policies of the game you are currently playing. Reset a category to return to the unmodified game behavior.</NGP_PoliciesTabDesc>
+    <NGP_WorldTabDesc>Prefills the world creation page of every new game: planet, faction counts, map size and starting season. The seed is never stored. You can still change anything on that page, and what you change there counts for that game only. A faction from a mod installed after these settings were stored keeps its own usual count.</NGP_WorldTabDesc>
+    <NGP_WorldEnable>Prefill the world creation page with these settings</NGP_WorldEnable>
+    <NGP_WorldFactions>Factions ({0} of {1} visible factions)</NGP_WorldFactions>
+    <NGP_ConfirmCaptureWorld>This will replace the stored world settings with those of the world you are playing in, and turn the prefill on. The starting season is not kept by the game and stays as it is here. Continue?</NGP_ConfirmCaptureWorld>
+    <NGP_ConfirmResetWorld>This will turn the prefill off and put every world setting back to untouched. Continue?</NGP_ConfirmResetWorld>
+
+    <NGP_PawnsTabDesc>What each pawn group gets instead of what everyone gets. It is applied when a pawn joins the colony or changes group, in new games and in games already running, and only while the pawn still has what its previous group gave it: a choice you made by hand is never overwritten. Policies and areas are matched by name, so nothing happens in a game that has no policy or area of that name.</NGP_PawnsTabDesc>
+    <NGP_Everyone>Everyone</NGP_Everyone>
+    <NGP_EveryoneTip>Adult colonists, and every pawn group that has nothing of its own in a column. For policies, everyone gets the starting policy: the first one of each kind in the Policies tab.</NGP_EveryoneTip>
+    <NGP_PawnGroup_Child>Children</NGP_PawnGroup_Child>
+    <NGP_PawnGroup_ChildTip>Babies and children of the colony, until the game treats them as adults at 13.</NGP_PawnGroup_ChildTip>
+    <NGP_PawnGroup_Slave>Slaves</NGP_PawnGroup_Slave>
+    <NGP_PawnGroup_SlaveTip>Slaves of the colony. A freed slave moves to what colonists get.</NGP_PawnGroup_SlaveTip>
+    <NGP_PawnGroup_Guest>Guests</NGP_PawnGroup_Guest>
+    <NGP_PawnGroup_GuestTip>Pawns staying with the colony for a quest. A guest who joins for good moves to what colonists get.</NGP_PawnGroup_GuestTip>
+    <NGP_PawnGroup_Prisoner>Prisoners</NGP_PawnGroup_Prisoner>
+    <NGP_PawnGroup_PrisonerTip>Prisoners of the colony, from the moment they are captured. Their medical care is set in the General tab.</NGP_PawnGroup_PrisonerTip>
+    <NGP_PawnGroup_Ghoul>Ghouls</NGP_PawnGroup_Ghoul>
+    <NGP_PawnGroup_GhoulTip>Ghouls of the colony, including a colonist turned into one.</NGP_PawnGroup_GhoulTip>
+    <NGP_PawnGroup_Animal>Animals</NGP_PawnGroup_Animal>
+    <NGP_PawnGroup_AnimalTip>Animals of the colony that can be given an allowed area. Roaming animals cannot.</NGP_PawnGroup_AnimalTip>
+    <NGP_PawnGroup_Mech>Mechs</NGP_PawnGroup_Mech>
+    <NGP_PawnGroup_MechTip>Mechanoids controlled by the colony.</NGP_PawnGroup_MechTip>
+    <NGP_ColumnApparel>Apparel</NGP_ColumnApparel>
+    <NGP_ColumnFood>Food</NGP_ColumnFood>
+    <NGP_ColumnDrugs>Drugs</NGP_ColumnDrugs>
+    <NGP_ColumnReading>Reading</NGP_ColumnReading>
+    <NGP_ColumnArea>Allowed area</NGP_ColumnArea>
+    <NGP_ColumnMedicine>Medicine carried</NGP_ColumnMedicine>
+    <NGP_SameAsEveryone>Same as everyone</NGP_SameAsEveryone>
+    <NGP_SameAsEveryoneTip>Same as everyone: {0}</NGP_SameAsEveryoneTip>
+    <NGP_StartingPolicyTip>Everyone gets the starting policy: {0}. Change it in the Policies tab.</NGP_StartingPolicyTip>
+    <NGP_NoStoredPolicies>No stored policy of this kind yet (see the Policies tab)</NGP_NoStoredPolicies>
+    <NGP_NoStoredAreas>No stored area yet (see the Areas tab)</NGP_NoStoredAreas>
+    <NGP_Unrestricted>Unrestricted</NGP_Unrestricted>
+    <NGP_MedicineCarried>{0} x {1}</NGP_MedicineCarried>
+
+    <NGP_BiotechSection>Biotech</NGP_BiotechSection>
+    <NGP_BiotechSectionDesc>These apply in new games and in games already running, to what happens from now on: the colonists you start with, couples that form, babies that are born and mech control groups that are created.</NGP_BiotechSectionDesc>
+    <NGP_StartingXenotype>Starting xenotype</NGP_StartingXenotype>
+    <NGP_StartingXenotypeTip>Replaces the Baseliner the game gives to starting colonists and new wanderers. Xenotypes required by the scenario are left alone, and you can still change each pawn.</NGP_StartingXenotypeTip>
+    <NGP_CustomXenotype>custom</NGP_CustomXenotype>
+    <NGP_PregnancyApproach>Pregnancy approach</NGP_PregnancyApproach>
+    <NGP_PregnancyApproachTip>For couples that have no approach yet. A couple that already has one keeps it.</NGP_PregnancyApproachTip>
+    <NGP_MechFirstGroup>Mechs: first control group</NGP_MechFirstGroup>
+    <NGP_MechSecondGroup>Mechs: second control group</NGP_MechSecondGroup>
+    <NGP_MechFurtherGroups>Mechs: further control groups</NGP_MechFurtherGroups>
+    <NGP_MechWorkModeTip>The work mode a new control group starts in. Groups that already exist are not changed.</NGP_MechWorkModeTip>
+    <NGP_FeedBirthParent>Baby feeding: birth parent</NGP_FeedBirthParent>
+    <NGP_FeedParentLactating>Other parent, lactating</NGP_FeedParentLactating>
+    <NGP_FeedParent>Other parent, not lactating</NGP_FeedParent>
+    <NGP_FeedOtherLactating>Other colonist, lactating</NGP_FeedOtherLactating>
+    <NGP_FeedOther>Other colonist, not lactating</NGP_FeedOther>
+    <NGP_BabyFeedingTip>Who feeds a newborn, set when the baby is born. A colonist who joins later follows the game's usual choice.</NGP_BabyFeedingTip>
+    <NGP_BabyFoods>Foods a newborn may be given</NGP_BabyFoods>
+    <NGP_BabyFoodsTip>Unticked foods are not allowed for babies born from now on.</NGP_BabyFoodsTip>
+
+    <NGP_StorageTabDesc>Stockpile zones and storage buildings listed here start with these settings instead of their usual ones, in new games and in games already running. What is already placed is not changed, and everything not listed stays untouched. To capture a real stockpile or building, use the game's own "Copy settings" button on it, then paste here.</NGP_StorageTabDesc>
+    <NGP_NoStoredStorage>No building type stored. Every storage building is untouched.</NGP_NoStoredStorage>
+    <NGP_AddStorageBuilding>Add building type...</NGP_AddStorageBuilding>
+    <NGP_NoStorageBuildingLeft>Every storage building is already listed</NGP_NoStorageBuildingLeft>
+    <NGP_StorageRowSummary>{0} - {1} allowed</NGP_StorageRowSummary>
+    <NGP_PasteStorage>Paste copied settings</NGP_PasteStorage>
+    <NGP_PasteStorageTip>Replace these stored settings with the ones last copied in game with "Copy settings".</NGP_PasteStorageTip>
+    <NGP_PasteStorageNothingTip>Nothing copied yet. In a game, select a storage building or stockpile and use "Copy settings".</NGP_PasteStorageNothingTip>
+    <NGP_RemoveStoredStorageTip>Remove these stored settings. This zone or building type returns to untouched.</NGP_RemoveStoredStorageTip>
+    <NGP_ConfirmResetStorage>This will delete the stored settings of every stockpile zone and building type in this profile. They will be placed untouched again. The storage library is not affected. Continue?</NGP_ConfirmResetStorage>
+
+    <NGP_OpenFilter>Open</NGP_OpenFilter>
+    <NGP_OpenFilterTip>Open: items from mods you install later are allowed here automatically, when the game would allow them without New Game Plus.\n\nClosed: the filter stays exactly as stored.</NGP_OpenFilterTip>
+
+    <NGP_PoliciesTabDesc>Policies stored here replace the default policies of every new game. Edit them directly, or capture the policies of the game you are currently playing. Reset a category to leave it untouched. In the editor, each policy has an Open toggle: an open policy also accepts items from mods you install later.</NGP_PoliciesTabDesc>
     <NGP_ApparelPolicies>Apparel policies</NGP_ApparelPolicies>
     <NGP_FoodPolicies>Food policies</NGP_FoodPolicies>
     <NGP_DrugPolicies>Drug policies</NGP_DrugPolicies>
     <NGP_ReadingPolicies>Reading policies</NGP_ReadingPolicies>
     <NGP_StoredCount>Stored: {0} policies</NGP_StoredCount>
-    <NGP_UsingVanilla>Not customized (vanilla)</NGP_UsingVanilla>
+    <NGP_UsingVanilla>Untouched</NGP_UsingVanilla>
     <NGP_EditPolicies>Edit...</NGP_EditPolicies>
     <NGP_CaptureFromGame>Capture from current game</NGP_CaptureFromGame>
-    <NGP_ResetToVanilla>Reset to vanilla</NGP_ResetToVanilla>
+    <NGP_ResetToVanilla>Reset to untouched</NGP_ResetToVanilla>
     <NGP_ConfirmCaptureOverwrite>This will overwrite the currently stored set with the policies of the running game. Continue?</NGP_ConfirmCaptureOverwrite>
     <NGP_ConfirmResetPolicies>This will delete the stored policies. New games will use the unmodified game defaults. Continue?</NGP_ConfirmResetPolicies>
     <NGP_ConfirmResetAreas>This will delete the stored areas. New games will not get any custom allowed areas. Continue?</NGP_ConfirmResetAreas>
-    <NGP_CannotDeleteLastPolicy>Cannot delete the last stored policy. Use "Reset to vanilla" in the mod settings instead.</NGP_CannotDeleteLastPolicy>
+    <NGP_CannotDeleteLastPolicy>Cannot delete the last stored policy. Use "Reset to untouched" in the mod settings instead.</NGP_CannotDeleteLastPolicy>
     <NGP_CannotDeleteDefaultPolicy>Cannot delete the default policy. Make another policy the default first.</NGP_CannotDeleteDefaultPolicy>
 
-    <NGP_BillsTabDesc>Every time you save, that colony's workbench bills are captured into its own group below - other colonies are left alone. Editing a bill in game updates its stored copy; bills you delete in game stay here until you remove them. Keep the bills you want for good in the library. In any game, use the import button in a workbench's Bills tab to add them back.</NGP_BillsTabDesc>
+    <NGP_BillsTabDesc>Bills are shared by all profiles. Every time you save, that colony's workbench bills are captured into its own group below - other colonies are left alone. Editing a bill in game updates its stored copy; bills you delete in game stay here until you remove them. Keep the bills you want for good in the library. In any game, use the import button in a workbench's Bills tab to add them back.</NGP_BillsTabDesc>
     <NGP_CaptureOnSave>Capture this colony's workbench bills on every save</NGP_CaptureOnSave>
     <NGP_CaptureOnSaveDesc>Off, colonies are only captured with the button below.</NGP_CaptureOnSaveDesc>
 
@@ -159,9 +276,127 @@
     <NGP_ConfirmCaptureStoryteller>This will overwrite the stored storyteller settings with those of the running game. Continue?</NGP_ConfirmCaptureStoryteller>
     <NGP_ConfirmResetStoryteller>This will clear the stored storyteller settings. The storyteller page of a new game will ask for everything as usual. Continue?</NGP_ConfirmResetStoryteller>
 
-    <NGP_AreasTabDesc>These allowed areas are created (empty) on the starting map of every new game, next to the game's own starting area. Only names and colors carry over: painted cells belong to a specific map. The game allows at most 10 allowed areas per map.</NGP_AreasTabDesc>
+    <NGP_AreasTabDesc>These allowed areas are created (empty) on every colony map: the starting map of a new game, and any map that becomes a colony from now on, in games already running too. Only names and colors carry over: painted cells belong to a specific map. An empty area restricts nobody. The game allows at most 10 allowed areas per map.</NGP_AreasTabDesc>
     <NGP_ConfirmCaptureAreas>This will replace the stored areas with the allowed areas of the running game. Continue?</NGP_ConfirmCaptureAreas>
     <NGP_AreaColorTip>Click to change the color.</NGP_AreaColorTip>
     <NGP_AddArea>Add area</NGP_AddArea>
     <NGP_NewAreaName>Area</NGP_NewAreaName>
+
+    <NGP_Profile>Profile:</NGP_Profile>
+    <NGP_ProfileTip>Everything on these tabs except Bills belongs to the active profile. Pick another profile to edit it and to use it for the next new game.</NGP_ProfileTip>
+    <NGP_ProfileTipInGame>This game uses the active profile. Picking another one makes this game use it from now on. Nothing already given to pawns, maps or buildings is redone.</NGP_ProfileTipInGame>
+    <NGP_ProfileActiveEntry>{0} (active)</NGP_ProfileActiveEntry>
+    <NGP_ProfileNew>New</NGP_ProfileNew>
+    <NGP_ProfileNewTip>Create an empty profile and make it active.</NGP_ProfileNewTip>
+    <NGP_ProfileNewName>Profile</NGP_ProfileNewName>
+    <NGP_ProfileDuplicate>Duplicate</NGP_ProfileDuplicate>
+    <NGP_ProfileDuplicateTip>Copy the active profile under a new name and make the copy active.</NGP_ProfileDuplicateTip>
+    <NGP_ProfileRename>Rename</NGP_ProfileRename>
+    <NGP_ProfileRenameTip>Rename the active profile. Games that use it keep using it.</NGP_ProfileRenameTip>
+    <NGP_ProfileDelete>Delete</NGP_ProfileDelete>
+    <NGP_ProfileDeleteTip>Delete the active profile and its file.</NGP_ProfileDeleteTip>
+    <NGP_ProfileDeleteLastTip>The last profile cannot be deleted.</NGP_ProfileDeleteLastTip>
+    <NGP_ProfileOpenFolder>Open folder</NGP_ProfileOpenFolder>
+    <NGP_ProfileOpenFolderTip>Open the folder that holds one file per profile. Copy a file to share or back up a profile. Drop one in and it is listed the next time this window opens. Bills are not part of a profile.</NGP_ProfileOpenFolderTip>
+    <NGP_ConfirmDeleteProfile>Delete the profile "{0}" and its file? Games that used it will use the active profile instead.</NGP_ConfirmDeleteProfile>
+    <NGP_ProfileNameEmpty>A profile needs a name.</NGP_ProfileNameEmpty>
+    <NGP_ProfileNameInvalid>This name cannot be used as a file name.</NGP_ProfileNameInvalid>
+    <NGP_ProfileNameTaken>A profile with this name already exists.</NGP_ProfileNameTaken>
+    <NGP_ProfileActionFailed>That did not work. The log has the details.</NGP_ProfileActionFailed>
+    <NGP_ProfileSwitchedInGame>This game now uses the profile "{0}". Nothing already given is changed.</NGP_ProfileSwitchedInGame>
+    <NGP_ProfileOfGameActivated>This game uses the profile "{0}", which is now active.</NGP_ProfileOfGameActivated>
+    <NGP_ProfileOfGameMissing>The profile this game used no longer exists. It now uses "{0}".</NGP_ProfileOfGameMissing>
+
+    <NGP_TabWork>Work</NGP_TabWork>
+    <NGP_TabFarming>Farming</NGP_TabFarming>
+    <NGP_NeedRunningGame>Needs a running game.</NGP_NeedRunningGame>
+    <NGP_On>On</NGP_On>
+    <NGP_Off>Off</NGP_Off>
+    <NGP_UntouchedValue>Untouched ({0})</NGP_UntouchedValue>
+
+    <NGP_ColumnSchedule>Schedule</NGP_ColumnSchedule>
+    <NGP_ColumnThreat>Threat response</NGP_ColumnThreat>
+    <NGP_ColumnSelfTend>Self-tend</NGP_ColumnSelfTend>
+    <NGP_EveryoneSettingsTip>Adult colonists, and every pawn group that has nothing of its own in a column. The threat response used to be on the General tab and applies as before: to the starting colonists and to everyone who joins later.</NGP_EveryoneSettingsTip>
+    <NGP_NightOwls>Night owls</NGP_NightOwls>
+    <NGP_NightOwlsTip>Pawns with the night owl trait, whatever their pawn group. Only their schedule comes from this row. Everything else still comes from their group.</NGP_NightOwlsTip>
+    <NGP_SameAsPawnGroup>Same as their pawn group</NGP_SameAsPawnGroup>
+    <NGP_ScheduleCellTip>Click to edit this schedule.</NGP_ScheduleCellTip>
+    <NGP_ScheduleCellInheritedTip>{0}. Click to give this row its own schedule.</NGP_ScheduleCellInheritedTip>
+    <NGP_EditScheduleTitle>Schedule: {0}</NGP_EditScheduleTitle>
+    <NGP_PasteSchedule>Paste copied schedule</NGP_PasteSchedule>
+    <NGP_PasteScheduleTip>Use the schedule last copied with the copy button of the game's Schedule tab.</NGP_PasteScheduleTip>
+    <NGP_PasteScheduleNothingTip>Nothing copied yet. In a game, use the copy button next to a pawn in the Schedule tab.</NGP_PasteScheduleNothingTip>
+
+    <NGP_WorkTabDesc>The priorities a pawn's work gets when it joins the colony, changes pawn group, or when a kind of work becomes available to it (a child growing up, a slave freed). A priority set by hand is never overwritten. This saves the first pass over the Work tab and does not replace managing priorities. A number turns the work on for every pawn able to do it. With manual priorities off, any number simply means on.</NGP_WorkTabDesc>
+    <NGP_WorkTableEveryoneTip>The table adult colonists get, and what the other tables fall back on.</NGP_WorkTableEveryoneTip>
+    <NGP_WorkTableGroupTip>What this pawn group gets instead of everyone. A cell left alone follows the table of everyone.</NGP_WorkTableGroupTip>
+    <NGP_BasicWork>Basic work</NGP_BasicWork>
+    <NGP_BasicWorkTip>Work that uses no skill.</NGP_BasicWorkTip>
+    <NGP_SkilledWork>Skilled work</NGP_SkilledWork>
+    <NGP_SkilledWorkTip>Work that uses one skill or more. It has one value for pawns with a passion in one of its skills, and one for pawns without.</NGP_SkilledWorkTip>
+    <NGP_WorkValue>Set all</NGP_WorkValue>
+    <NGP_WorkValueTip>Set every basic work at once.</NGP_WorkValueTip>
+    <NGP_WithPassion>With passion</NGP_WithPassion>
+    <NGP_WithPassionTip>For pawns with a minor or burning passion in one of the work's skills. Click to set the whole column at once.</NGP_WithPassionTip>
+    <NGP_WithoutPassion>Without passion</NGP_WithoutPassion>
+    <NGP_WithoutPassionTip>For pawns with no passion in any of the work's skills. Click to set the whole column at once.</NGP_WithoutPassionTip>
+    <NGP_OrFromSkill>Or from skill</NGP_OrFromSkill>
+    <NGP_OrFromSkillTip>A pawn at or above this level in one of the work's skills is treated as having the passion.</NGP_OrFromSkillTip>
+    <NGP_SkillAtLeast>{0}+</NGP_SkillAtLeast>
+    <NGP_SkillNotUsed>Not used</NGP_SkillNotUsed>
+    <NGP_WorkOff>Off</NGP_WorkOff>
+    <NGP_WorkPriority>Priority {0}</NGP_WorkPriority>
+    <NGP_WorkUsesSkills>Uses: {0}</NGP_WorkUsesSkills>
+    <NGP_BrawlersDoNotHunt>Brawlers do not hunt</NGP_BrawlersDoNotHunt>
+    <NGP_BrawlersDoNotHuntTip>Hunting is turned off for pawns with the brawler trait, whatever the tables say.</NGP_BrawlersDoNotHuntTip>
+    <NGP_ResetWorkTable>Reset this table</NGP_ResetWorkTable>
+    <NGP_ConfirmResetWorkTable>This will clear the work table of "{0}". Continue?</NGP_ConfirmResetWorkTable>
+
+    <NGP_StorageZones>Stockpile zones</NGP_StorageZones>
+    <NGP_StorageZonesTip>The settings a stockpile zone you draw starts with. Zones the game creates by itself stay untouched.</NGP_StorageZonesTip>
+    <NGP_StorageBuildings>Building types</NGP_StorageBuildings>
+    <NGP_StorageBuildingsTip>The settings a storage building of this type is placed with.</NGP_StorageBuildingsTip>
+    <NGP_StorageLibrary>Storage library (shared by all profiles)</NGP_StorageLibrary>
+    <NGP_StorageLibraryTip>Named storage settings you keep across every game and every profile. In a game, select a stockpile zone or a storage building and use "Paste stored..." to apply one.</NGP_StorageLibraryTip>
+    <NGP_StorageLibraryEmpty>The storage library is empty. Add an entry with the button below.</NGP_StorageLibraryEmpty>
+    <NGP_AddToStorageLibrary>Add to storage library...</NGP_AddToStorageLibrary>
+    <NGP_AddToStorageLibraryTip>Add a named entry holding the settings last copied in game with "Copy settings".</NGP_AddToStorageLibraryTip>
+    <NGP_AddToStorageLibraryNothingCopiedTip>Nothing copied in game yet: the new entry starts as a plain stockpile zone, for you to edit.</NGP_AddToStorageLibraryNothingCopiedTip>
+    <NGP_StorageLibraryNewName>Storage</NGP_StorageLibraryNewName>
+    <NGP_StorageLibraryNameEmpty>An entry needs a name.</NGP_StorageLibraryNameEmpty>
+    <NGP_StorageLibraryNameTaken>An entry with this name already exists.</NGP_StorageLibraryNameTaken>
+    <NGP_RenameStorageLibraryTip>Rename this entry.</NGP_RenameStorageLibraryTip>
+    <NGP_RemoveStorageLibraryTip>Remove this entry from the storage library.</NGP_RemoveStorageLibraryTip>
+    <NGP_ConfirmRemoveStorageLibrary>Remove "{0}" from the storage library? Storages it was pasted onto are not affected.</NGP_ConfirmRemoveStorageLibrary>
+    <NGP_PasteStored>Paste stored...</NGP_PasteStored>
+    <NGP_PasteStoredDesc>Replace these storage settings with an entry of the New Game Plus storage library.</NGP_PasteStoredDesc>
+    <NGP_PastedStored>Storage settings "{0}" pasted.</NGP_PastedStored>
+
+    <NGP_FarmingTabDesc>What new growing zones, grower buildings and colony maps start with. Nothing already placed or set is changed.</NGP_FarmingTabDesc>
+    <NGP_GrowingZones>New growing zones</NGP_GrowingZones>
+    <NGP_GrowingZonesTip>Applies to the growing zones you draw. If the stored plant cannot be sown yet in that game, or the zone is fully polluted, the game picks the plant as usual.</NGP_GrowingZonesTip>
+    <NGP_GrowingZonePlant>Plant</NGP_GrowingZonePlant>
+    <NGP_GrowingZoneAllowSow>Allow sowing</NGP_GrowingZoneAllowSow>
+    <NGP_GrowingZoneAllowCut>Allow cutting</NGP_GrowingZoneAllowCut>
+    <NGP_GrowerBuildings>Grower buildings</NGP_GrowerBuildings>
+    <NGP_GrowerBuildingsTip>The plant a grower building is placed with. Only plants that need no research are offered, because research cannot be checked per game here.</NGP_GrowerBuildingsTip>
+    <NGP_NoGrowerBuildings>No grower building found.</NGP_NoGrowerBuildings>
+    <NGP_AutoSlaughter>Auto-slaughter</NGP_AutoSlaughter>
+    <NGP_AutoSlaughterTip>Limits given to a map when it becomes a colony map, for the animal types still untouched there. An empty field means no limit. A colony already running is not changed.</NGP_AutoSlaughterTip>
+    <NGP_SlaughterTotal>Total</NGP_SlaughterTotal>
+    <NGP_SlaughterMales>Males</NGP_SlaughterMales>
+    <NGP_SlaughterYoungMales>Young males</NGP_SlaughterYoungMales>
+    <NGP_SlaughterFemales>Females</NGP_SlaughterFemales>
+    <NGP_SlaughterYoungFemales>Young females</NGP_SlaughterYoungFemales>
+    <NGP_SlaughterPregnant>Pregnant</NGP_SlaughterPregnant>
+    <NGP_SlaughterBonded>Bonded</NGP_SlaughterBonded>
+    <NGP_NoStoredSlaughter>No auto-slaughter limits stored.</NGP_NoStoredSlaughter>
+    <NGP_AddSlaughterAnimal>Add animal type...</NGP_AddSlaughterAnimal>
+    <NGP_NoSlaughterAnimalLeft>Every animal type is already listed.</NGP_NoSlaughterAnimalLeft>
+    <NGP_CaptureSlaughter>Capture from current map</NGP_CaptureSlaughter>
+    <NGP_CaptureSlaughterTip>Store the limits of every animal type that has some on the current map. Other stored animal types are left alone.</NGP_CaptureSlaughterTip>
+    <NGP_CapturedSlaughter>Auto-slaughter limits captured for {0} animal types.</NGP_CapturedSlaughter>
+    <NGP_RemoveSlaughterTip>Remove the stored limits of this animal type.</NGP_RemoveSlaughterTip>
+    <NGP_ConfirmResetSlaughter>This will delete every stored auto-slaughter limit. Continue?</NGP_ConfirmResetSlaughter>
 </LanguageData>

@@ -8,7 +8,7 @@ namespace Boundir.NewGamePlus
         {
             foreach (ApparelPolicy outfit in __instance.AllOutfits)
             {
-                outfit.filter.AllowedHitPointsPercents = NewGamePlus.settings.outfitsHitpoints;
+                outfit.filter.AllowedHitPointsPercents = PersistentStore.General.outfitsHitpoints;
             }
         }
 
@@ -16,7 +16,7 @@ namespace Boundir.NewGamePlus
         {
             if (__result is ApparelPolicy outfit)
             {
-                outfit.filter.AllowedHitPointsPercents = NewGamePlus.settings.outfitsHitpoints;
+                outfit.filter.AllowedHitPointsPercents = PersistentStore.General.outfitsHitpoints;
             }
         }
     }

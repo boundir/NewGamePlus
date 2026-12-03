@@ -1,5 +1,6 @@
 ﻿using RimWorld;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -13,7 +14,6 @@ namespace Boundir.NewGamePlus
 
         public const float UNLIMITED_BILL_RADIUS = 999f;
 
-        private static bool hostilityResponsePainting;
 
         public static bool DisableableButton(Rect rect, string label, bool enabled)
         {
@@ -43,6 +43,59 @@ namespace Boundir.NewGamePlus
             GUI.color = Color.white;
 
             list.Gap(gapHeight: gap);
+        }
+
+        public static void OpenFilterToggle(Rect rect, ref bool open)
+        {
+            TooltipHandler.TipRegionByKey(rect, "NGP_OpenFilterTip");
+            Widgets.CheckboxLabeled(rect, "NGP_OpenFilter".Translate(), ref open);
+        }
+
+        private static void Description(Listing_Standard list, string description, float tabSpace)
+        {
+            Text.Font = GameFont.Tiny;
+            list.ColumnWidth -= tabSpace;
+            GUI.color = Color.gray;
+            list.Label(label: description.Translate());
+            Text.Font = GameFont.Small;
+            list.ColumnWidth += tabSpace;
+            GUI.color = Color.white;
+        }
+
+        public static void DescriptiveDropdown(this Listing_Standard list, string label, string description, string current, Func<List<FloatMenuOption>> options, float tabSpace = DEFAULT_TAB_SPACE)
+        {
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+
+            Rect row = list.GetRect(height: 28f);
+            float buttonWidth = Mathf.Min(220f, row.width / 2f);
+
+            TextAnchor anchor = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(rect: new Rect(row.x, row.y, row.width - buttonWidth - 8f, row.height), label: label.Translate());
+            Text.Anchor = anchor;
+
+            if (Widgets.ButtonText(new Rect(row.xMax - buttonWidth, row.y, buttonWidth, row.height), current))
+            {
+                Find.WindowStack.Add(new FloatMenu(options()));
+            }
+
+            Description(list, description, tabSpace);
+
+            list.Gap(gapHeight: DEFAULT_GAP);
+        }
+
+        public static void DescriptiveIntRange(this Listing_Standard list, string label, string description, ref IntRange value, int min, int max, float tabSpace = DEFAULT_TAB_SPACE)
+        {
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+            list.Label(label: label.Translate());
+
+            Description(list, description, tabSpace);
+
+            list.IntRange(range: ref value, min: min, max: max);
+
+            list.Gap(gapHeight: DEFAULT_GAP);
         }
 
         public static void DescriptiveFloatRangeSliders(this Listing_Standard list, string label, string description, ref FloatRange value, float tabSpace = DEFAULT_TAB_SPACE)
@@ -114,78 +167,6 @@ namespace Boundir.NewGamePlus
             MedicalCareUtility.MedicalCareSetter(rect: rect4, medCare: ref value);
 
             list.Gap(gapHeight: DEFAULT_GAP);
-        }
-
-        public static void HostilityResponseSelector(this Listing_Standard list, ref HostilityResponseMode threatResponseMode, string label, string description, float tabSpace = DEFAULT_TAB_SPACE)
-        {
-            Text.Font = GameFont.Small;
-            GUI.color = Color.white;
-
-            float hostilitySelectorWidth = list.ColumnWidth - (Enum.GetValues(typeof(HostilityResponseMode)).Length * 24f);
-
-            Rect rectBase = list.GetRect(height: Text.LineHeight + list.verticalSpacing);
-            Rect rect = new Rect(x: hostilitySelectorWidth, y: list.CurHeight, width: 24f, height: 24f);
-            Rect rectLabel = new Rect(rectBase.x, list.CurHeight, width: hostilitySelectorWidth, height: Text.LineHeight + list.verticalSpacing);
-            Widgets.LabelFit(rectLabel, label.Translate() + ": " + threatResponseMode.GetLabel());
-
-            foreach (HostilityResponseMode hostilityResponseMode in Enum.GetValues(typeof(HostilityResponseMode)))
-            {
-                Widgets.DrawHighlightIfMouseover(rect);
-                MouseoverSounds.DoRegion(rect);
-                GUI.DrawTexture(rect, hostilityResponseMode.GetIcon());
-                Widgets.DraggableResult draggableResult = Widgets.ButtonInvisibleDraggable(rect);
-
-                if (draggableResult == Widgets.DraggableResult.Dragged)
-                {
-                    hostilityResponsePainting = true;
-                }
-
-                bool draggableResultPressed;
-                if (draggableResult != Widgets.DraggableResult.Pressed)
-                {
-                    draggableResultPressed = draggableResult == Widgets.DraggableResult.DraggedThenPressed;
-                }
-                else
-                {
-                    draggableResultPressed = true;
-                }
-
-
-                if ((hostilityResponsePainting && Mouse.IsOver(rect) && threatResponseMode != hostilityResponseMode) || draggableResultPressed)
-                {
-                    threatResponseMode = hostilityResponseMode;
-                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
-                }
-
-                if (threatResponseMode == hostilityResponseMode)
-                {
-                    Widgets.DrawBox(rect, 2);
-                }
-
-                if (Mouse.IsOver(rect))
-                {
-                    TooltipHandler.TipRegion(rect, hostilityResponseMode.GetLabel());
-                }
-
-                rect.x += rect.width;
-            }
-
-            if (!Input.GetMouseButton(0))
-            {
-                hostilityResponsePainting = false;
-            }
-
-            list.Gap(gapHeight: 30f);
-            Text.Font = GameFont.Tiny;
-            list.ColumnWidth -= tabSpace;
-            GUI.color = Color.gray;
-            list.Label(label: description.Translate());
-            Text.Font = GameFont.Small;
-            list.ColumnWidth += tabSpace;
-            GUI.color = Color.white;
-
-            list.Gap(gapHeight: DEFAULT_GAP);
-
         }
 
         public static void DescriptiveBillSearchRadiusSlider(this Listing_Standard list, string label, string description, ref float value, float min = 3f, float max = 100f, float tabSpace = DEFAULT_TAB_SPACE)

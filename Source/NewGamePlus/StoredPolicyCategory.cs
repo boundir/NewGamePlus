@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Boundir.NewGamePlus
@@ -9,13 +10,50 @@ namespace Boundir.NewGamePlus
     {
         public List<T> policies = new List<T>();
 
-        /// <summary>
-        /// Ids of policies that allowed every item of their kind when they were stored.
-        /// On import they re-allow everything, so items from mods installed since then stay allowed, like in a vanilla-generated policy.
-        /// </summary>
         public List<int> allowAllIds = new List<int>();
 
         public bool Active => policies.Count > 0;
+
+        public bool IsOpen(T policy)
+        {
+            return allowAllIds.Contains(policy.id);
+        }
+
+        public void SetOpen(T policy, bool open)
+        {
+            if (!open)
+            {
+                allowAllIds.Remove(policy.id);
+            }
+            else if (!allowAllIds.Contains(policy.id))
+            {
+                allowAllIds.Add(policy.id);
+            }
+        }
+
+        public Rect DrawOpenToggle(Rect contentRect, T selected)
+        {
+            if (selected == null)
+            {
+                return contentRect;
+            }
+
+            bool open = IsOpen(selected);
+            bool wasOpen = open;
+            Utils.OpenFilterToggle(new Rect(contentRect.x, contentRect.y, 110f, 24f), ref open);
+            if (open != wasOpen)
+            {
+                SetOpen(selected, open);
+            }
+
+            contentRect.yMin += 28f;
+            return contentRect;
+        }
+
+        public void PruneOpenIds()
+        {
+            allowAllIds.RemoveAll(id => !policies.Any(p => p.id == id));
+        }
 
         public int NextId()
         {

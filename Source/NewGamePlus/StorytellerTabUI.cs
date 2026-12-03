@@ -28,7 +28,7 @@ namespace Boundir.NewGamePlus
 
         public static void Draw(Rect rect)
         {
-            StorytellerPreset preset = PersistentStore.Data.storytellerPreset;
+            StorytellerPreset preset = PersistentStore.Profile.storytellerPreset;
 
             Rect noteRect = new Rect(rect.x, rect.y, rect.width, DESCRIPTION_HEIGHT);
             Text.Font = GameFont.Tiny;
@@ -254,7 +254,7 @@ namespace Boundir.NewGamePlus
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("NGP_ConfirmResetStoryteller".Translate(), delegate
                 {
-                    PersistentStore.Data.storytellerPreset = new StorytellerPreset();
+                    PersistentStore.Profile.storytellerPreset = new StorytellerPreset();
                     PersistentStore.Save();
                 }));
             }

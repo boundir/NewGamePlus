@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Boundir.NewGamePlus
 {
     public class Dialog_ManageStoredReadingPolicies : Dialog_ManageReadingPolicies
     {
-        private static StoredPolicyCategory<ReadingPolicy> Store => PersistentStore.Data.reading;
+        private static StoredPolicyCategory<ReadingPolicy> Store => PersistentStore.Profile.reading;
 
         public Dialog_ManageStoredReadingPolicies(ReadingPolicy policy) : base(policy)
         {
@@ -17,7 +18,13 @@ namespace Boundir.NewGamePlus
             int id = Store.NextId();
             ReadingPolicy policy = new ReadingPolicy(id, string.Format("{0} {1}", "ReadingPolicy".Translate(), id));
             Store.policies.Add(policy);
+            Store.SetOpen(policy, open: true);
             return policy;
+        }
+
+        protected override void DoContentsRect(Rect rect)
+        {
+            base.DoContentsRect(Store.DrawOpenToggle(rect, SelectedPolicy));
         }
 
         protected override ReadingPolicy GetDefaultPolicy()

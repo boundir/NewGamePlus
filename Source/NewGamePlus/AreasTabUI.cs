@@ -26,7 +26,7 @@ namespace Boundir.NewGamePlus
 
         public static void Draw(Rect rect)
         {
-            PersistentData data = PersistentStore.Data;
+            Profile data = PersistentStore.Profile;
 
             Rect noteRect = new Rect(rect.x, rect.y, rect.width, 40f);
             Text.Font = GameFont.Tiny;
@@ -83,6 +83,7 @@ namespace Boundir.NewGamePlus
             {
                 data.areas.Add(new AreaEntry
                 {
+                    id = data.NewAreaId(),
                     label = "NGP_NewAreaName".Translate() + " " + (data.areas.Count + 1),
                     color = Palette[data.areas.Count % Palette.Length]
                 });

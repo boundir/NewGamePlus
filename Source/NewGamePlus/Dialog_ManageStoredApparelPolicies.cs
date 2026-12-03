@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Boundir.NewGamePlus
 {
     public class Dialog_ManageStoredApparelPolicies : Dialog_ManageApparelPolicies
     {
-        private static StoredPolicyCategory<ApparelPolicy> Store => PersistentStore.Data.apparel;
+        private static StoredPolicyCategory<ApparelPolicy> Store => PersistentStore.Profile.apparel;
 
         public Dialog_ManageStoredApparelPolicies(ApparelPolicy policy) : base(policy)
         {
@@ -17,7 +18,13 @@ namespace Boundir.NewGamePlus
             int id = Store.NextId();
             ApparelPolicy policy = PolicyTransfer.MakeFreshApparelPolicy(id, "ApparelPolicy".Translate() + " " + id);
             Store.policies.Add(policy);
+            Store.SetOpen(policy, open: true);
             return policy;
+        }
+
+        protected override void DoContentsRect(Rect rect)
+        {
+            base.DoContentsRect(Store.DrawOpenToggle(rect, SelectedPolicy));
         }
 
         protected override ApparelPolicy GetDefaultPolicy()

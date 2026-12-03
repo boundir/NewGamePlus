@@ -1,23 +1,25 @@
 using System.Collections.Generic;
-using RimWorld;
 using Verse;
 
 namespace Boundir.NewGamePlus
 {
+    /// <summary>
+    /// What every profile shares: the bills, and which profile is active.
+    /// </summary>
     public class PersistentData : IExposable
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
+
+        private const int FirstVersionWithProfiles = 2;
 
         public int version = CurrentVersion;
 
-        public StorytellerPreset storytellerPreset = new StorytellerPreset();
+        public string activeProfile;
 
-        public List<AreaEntry> areas = new List<AreaEntry>();
-
-        public StoredPolicyCategory<ApparelPolicy> apparel = new StoredPolicyCategory<ApparelPolicy>();
-        public StoredPolicyCategory<FoodPolicy> food = new StoredPolicyCategory<FoodPolicy>();
-        public StoredPolicyCategory<DrugPolicy> drugs = new StoredPolicyCategory<DrugPolicy>();
-        public StoredPolicyCategory<ReadingPolicy> reading = new StoredPolicyCategory<ReadingPolicy>();
+        /// <summary>
+        /// Profile id to file name, as last seen. Tells the original from a file copied by hand, which carries the same id.
+        /// </summary>
+        public Dictionary<string, string> profileNames = new Dictionary<string, string>();
 
         public List<BenchBillPreset> billLibrary = new List<BenchBillPreset>();
 
@@ -25,33 +27,41 @@ namespace Boundir.NewGamePlus
 
         public int billStamp;
 
+        public List<NamedStorageSettings> storageLibrary = new List<NamedStorageSettings>();
+
+        // True in a fresh instance, false when loading a file written before open filters existed.
+        public bool openFiltersMigrated = true;
+
+        /// <summary>
+        /// The profile contents of a file written before profiles existed. Null otherwise, and never written back.
+        /// </summary>
+        public Profile legacyProfile;
+
         public void ExposeData()
         {
-            Scribe_Values.Look(ref version, "version", CurrentVersion);
-            Scribe_Deep.Look(ref storytellerPreset, "storytellerPreset");
-            Scribe_Collections.Look(ref areas, "areas", LookMode.Deep);
-            Scribe_Deep.Look(ref apparel, "apparel");
-            Scribe_Deep.Look(ref food, "food");
-            Scribe_Deep.Look(ref drugs, "drugs");
-            Scribe_Deep.Look(ref reading, "reading");
+            // Files written before profiles carry no version at all.
+            Scribe_Values.Look(ref version, "version", 1, forceSave: true);
+            Scribe_Values.Look(ref activeProfile, "activeProfile");
+            Scribe_Collections.Look(ref profileNames, "profileNames", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref billLibrary, "billLibrary", LookMode.Deep);
             Scribe_Collections.Look(ref billCaptures, "billCaptures", LookMode.Deep);
+            Scribe_Collections.Look(ref storageLibrary, "storageLibrary", LookMode.Deep);
+            Scribe_Values.Look(ref openFiltersMigrated, "openFiltersMigrated", false);
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars && version < FirstVersionWithProfiles)
+            {
+                legacyProfile = new Profile();
+            }
+
+            if (Scribe.mode != LoadSaveMode.Saving)
+            {
+                legacyProfile?.ExposeData();
+            }
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 version = CurrentVersion;
-                storytellerPreset = storytellerPreset ?? new StorytellerPreset();
-
-                areas = areas ?? new List<AreaEntry>();
-                if (areas.RemoveAll(a => a == null || a.label.NullOrEmpty()) > 0)
-                {
-                    PersistentStore.NotifyPrunedOnLoad();
-                }
-
-                apparel = apparel ?? new StoredPolicyCategory<ApparelPolicy>();
-                food = food ?? new StoredPolicyCategory<FoodPolicy>();
-                drugs = drugs ?? new StoredPolicyCategory<DrugPolicy>();
-                reading = reading ?? new StoredPolicyCategory<ReadingPolicy>();
+                profileNames = profileNames ?? new Dictionary<string, string>();
 
                 billLibrary = billLibrary ?? new List<BenchBillPreset>();
                 if (billLibrary.RemoveAll(p => p == null || p.benchDef == null || p.bills.Count == 0) > 0)
@@ -64,6 +74,9 @@ namespace Boundir.NewGamePlus
                 {
                     PersistentStore.NotifyPrunedOnLoad();
                 }
+
+                storageLibrary = storageLibrary ?? new List<NamedStorageSettings>();
+                storageLibrary.RemoveAll(e => e == null || e.name.NullOrEmpty());
 
                 billStamp++;
             }

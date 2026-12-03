@@ -62,7 +62,7 @@ namespace Boundir.NewGamePlus
                 TooltipHandler.TipRegionByKey(toggleRect, "NGP_CaptureOnSaveDesc");
             }
 
-            Rect noteRect = new Rect(rect.x, toggleRect.yMax + 4f, rect.width, 40f);
+            Rect noteRect = new Rect(rect.x, toggleRect.yMax + 4f, rect.width, 54f);
             Text.Font = GameFont.Tiny;
             GUI.color = Color.gray;
             Widgets.Label(noteRect, "NGP_BillsTabDesc".Translate());
