@@ -13,7 +13,7 @@ namespace Boundir.NewGamePlus
 
         public DifficultyDef difficulty;
 
-        public Difficulty difficultyValues = new Difficulty();
+        public Difficulty difficultyValues = NewDifficulty();
 
         public bool permadeathChosen;
 
@@ -32,8 +32,14 @@ namespace Boundir.NewGamePlus
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                difficultyValues = difficultyValues ?? new Difficulty();
+                difficultyValues = difficultyValues ?? NewDifficulty();
             }
+        }
+
+        // A bare Difficulty has a ceiling of 0, which is saved as such and makes the game warn on every load.
+        private static Difficulty NewDifficulty()
+        {
+            return new Difficulty { minThreatPointsRangeCeiling = Difficulty.MinThreatPointsRangeCeilingDefault };
         }
 
         public void SelectDifficulty(DifficultyDef def)

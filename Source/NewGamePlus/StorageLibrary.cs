@@ -27,11 +27,12 @@ namespace Boundir.NewGamePlus
     /// <summary>
     /// The hand-picked named storage settings shared by every profile, and the button that pastes one onto a stockpile or storage building.
     /// </summary>
+    [StaticConstructorOnStartup]
     public static class StorageLibrary
     {
         public const int MaxNameLength = 40;
 
-        private static Texture2D pasteIcon;
+        private static readonly Texture2D PasteIcon = ContentFinder<Texture2D>.Get("UI/Commands/PasteSettings");
 
         private static readonly List<StorageSettings> pasteTargets = new List<StorageSettings>();
         private static int pasteMenuFrame = -1;
@@ -112,14 +113,9 @@ namespace Boundir.NewGamePlus
                 yield return gizmo;
             }
 
-            if (pasteIcon == null)
-            {
-                pasteIcon = ContentFinder<Texture2D>.Get("UI/Commands/PasteSettings");
-            }
-
             yield return new Command_Action
             {
-                icon = pasteIcon,
+                icon = PasteIcon,
                 defaultLabel = "NGP_PasteStored".Translate(),
                 defaultDesc = "NGP_PasteStoredDesc".Translate(),
                 action = () => OpenPasteMenu(target)
